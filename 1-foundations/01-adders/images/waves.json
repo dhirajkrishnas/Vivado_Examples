@@ -1,0 +1,41 @@
+[
+  {
+    "test": "full_adder_tb",
+    "out": "full-adder.svg",
+    "title": "All eight input combinations of the full adder",
+    "from": 0,
+    "to": 80,
+    "signals": [
+      [
+        "a",
+        "a"
+      ],
+      [
+        "b",
+        "b"
+      ],
+      [
+        "carry_in",
+        "carry_in"
+      ],
+      [
+        "sum",
+        "sum"
+      ],
+      [
+        "carry_out",
+        "carry_out"
+      ]
+    ],
+    "marks": [
+      [
+        30,
+        "0+1+1 = 2: carry_out=1, sum=0"
+      ],
+      [
+        70,
+        "1+1+1 = 3: both 1"
+      ]
+    ]
+  }
+]

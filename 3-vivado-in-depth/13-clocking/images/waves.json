@@ -1,0 +1,33 @@
+[
+  {
+    "test": "reset_release_tb",
+    "out": "reset.svg",
+    "title": "The clock stops, the reset still works, and it ends in step with the clock",
+    "from": 180,
+    "to": 620,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "async_rst",
+        "async_rst"
+      ],
+      [
+        "rst",
+        "rst"
+      ]
+    ],
+    "marks": [
+      [
+        300,
+        "starts at once"
+      ],
+      [
+        575,
+        "ends after a clock edge"
+      ]
+    ]
+  }
+]

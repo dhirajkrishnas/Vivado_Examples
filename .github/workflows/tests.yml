@@ -1,0 +1,25 @@
+# Runs the testbenches and the lint with free tools on every push.
+# Vivado is not available here, so this does not check that the designs build.
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog, Verilator and Tcl
+        run: |
+          curl -sSfL -o tools.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-23/oss-cad-suite-linux-x64-20261223.tgz
+          echo "61ba759820e44f4d9abe73251e4625e977bcba0f0541a8f0b4e77c05ee4ab4db  tools.tgz" | sha256sum -c
+          tar xzf tools.tgz -C "$HOME" && rm tools.tgz
+          echo "$HOME/oss-cad-suite/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -q && sudo apt-get install -y -q tcl
+      - name: Run every testbench and every planted bug
+        run: SIM=icarus JOBS=4 bash scripts/run.sh test
+      - name: Lint
+        run: bash scripts/run.sh lint

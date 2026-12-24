@@ -1,0 +1,44 @@
+[
+  {
+    "test": "uart_rx_tb",
+    "out": "receive.svg",
+    "title": "Receiving one byte",
+    "from": 1000,
+    "to": 11600,
+    "signals": [
+      [
+        "line",
+        "line"
+      ],
+      [
+        "dut.state",
+        "state",
+        "dec"
+      ],
+      [
+        "dut.bit_number",
+        "bit_number",
+        "dec"
+      ],
+      [
+        "data",
+        "data",
+        "hex"
+      ],
+      [
+        "valid",
+        "valid"
+      ]
+    ],
+    "marks": [
+      [
+        1042,
+        "start bit"
+      ],
+      [
+        10640,
+        "stop bit seen: valid"
+      ]
+    ]
+  }
+]

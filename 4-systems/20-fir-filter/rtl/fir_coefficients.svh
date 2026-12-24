@@ -1,0 +1,37 @@
+// Made by make_coefficients.py: 32 taps, low-pass, 6000 Hz at 48000 samples a second.
+// 32768 stands for 1.0.
+localparam int TAPS = 32;
+localparam logic signed [15:0] COEFFICIENT [TAPS] = '{
+    16'(signed'(-21)),
+    16'(signed'(-60)),
+    16'(signed'(-84)),
+    16'(signed'(-52)),
+    16'(signed'(78)),
+    16'(signed'(273)),
+    16'(signed'(387)),
+    16'(signed'(221)),
+    16'(signed'(-301)),
+    16'(signed'(-974)),
+    16'(signed'(-1305)),
+    16'(signed'(-731)),
+    16'(signed'(1017)),
+    16'(signed'(3642)),
+    16'(signed'(6306)),
+    16'(signed'(7987)),
+    16'(signed'(7987)),
+    16'(signed'(6306)),
+    16'(signed'(3642)),
+    16'(signed'(1017)),
+    16'(signed'(-731)),
+    16'(signed'(-1305)),
+    16'(signed'(-974)),
+    16'(signed'(-301)),
+    16'(signed'(221)),
+    16'(signed'(387)),
+    16'(signed'(273)),
+    16'(signed'(78)),
+    16'(signed'(-52)),
+    16'(signed'(-84)),
+    16'(signed'(-60)),
+    16'(signed'(-21))
+};

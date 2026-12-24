@@ -1,0 +1,47 @@
+[
+  {
+    "test": "peak_tb",
+    "out": "latency.svg",
+    "title": "Three designs, one answer",
+    "from": 35,
+    "to": 95,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "in_valid",
+        "in_valid"
+      ],
+      [
+        "u_chain.out_valid",
+        "chain: out_valid"
+      ],
+      [
+        "u_chain.position",
+        "position",
+        "dec"
+      ],
+      [
+        "u_tree.out_valid",
+        "tree: out_valid"
+      ],
+      [
+        "u_tree.position",
+        "position",
+        "dec"
+      ],
+      [
+        "u_pipelined.out_valid",
+        "pipe: out_valid"
+      ],
+      [
+        "u_pipelined.position",
+        "position",
+        "dec"
+      ]
+    ],
+    "marks": []
+  }
+]

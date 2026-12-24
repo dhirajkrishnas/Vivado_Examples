@@ -1,0 +1,44 @@
+[
+  {
+    "test": "async_fifo_tb",
+    "out": "crossing.svg",
+    "title": "A word goes in on wr_clk; the news reaches rd_clk later",
+    "from": 195,
+    "to": 290,
+    "signals": [
+      [
+        "wr_clk",
+        "wr_clk"
+      ],
+      [
+        "dut.wr_bin",
+        "wr_bin",
+        "dec"
+      ],
+      [
+        "dut.wr_gray",
+        "wr_gray",
+        "bin"
+      ],
+      [
+        "rd_clk",
+        "rd_clk"
+      ],
+      [
+        "dut.wr_gray_seen",
+        "wr_gray_seen",
+        "bin"
+      ],
+      [
+        "rd_count",
+        "rd_count",
+        "dec"
+      ],
+      [
+        "out_valid",
+        "out_valid"
+      ]
+    ],
+    "marks": []
+  }
+]

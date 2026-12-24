@@ -1,0 +1,44 @@
+[
+  {
+    "test": "loudness_tb",
+    "out": "gated.svg",
+    "title": "The input never rests, but the gated registers do",
+    "from": 275,
+    "to": 400,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "in_valid",
+        "in_valid"
+      ],
+      [
+        "samples",
+        "samples",
+        "hex"
+      ],
+      [
+        "dut.valid",
+        "valid",
+        "bin"
+      ],
+      [
+        "dut.a",
+        "a",
+        "hex"
+      ],
+      [
+        "loudness",
+        "loudness",
+        "dec"
+      ],
+      [
+        "out_valid",
+        "out_valid"
+      ]
+    ],
+    "marks": []
+  }
+]

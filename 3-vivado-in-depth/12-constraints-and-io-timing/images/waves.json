@@ -1,0 +1,49 @@
+[
+  {
+    "test": "adc_reader_tb",
+    "out": "read.svg",
+    "title": "Reading bits. A line at half height means that nobody knows the value yet",
+    "from": 60,
+    "to": 230,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "cs_n_pin",
+        "cs_n at the pin"
+      ],
+      [
+        "sclk",
+        "sclk inside"
+      ],
+      [
+        "sclk_pin",
+        "sclk at the pin"
+      ],
+      [
+        "miso_in",
+        "data inside"
+      ],
+      [
+        "dut.look",
+        "look"
+      ]
+    ],
+    "marks": [
+      [
+        95,
+        "sclk falls"
+      ],
+      [
+        115,
+        "too early: still unknown"
+      ],
+      [
+        135,
+        "looks here"
+      ]
+    ]
+  }
+]

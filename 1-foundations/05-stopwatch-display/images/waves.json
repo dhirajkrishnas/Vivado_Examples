@@ -1,0 +1,29 @@
+[
+  {
+    "test": "stopwatch_tb",
+    "out": "digits.svg",
+    "title": "The four digits take turns",
+    "from": 252000,
+    "to": 252400,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "an",
+        "an",
+        "bin"
+      ],
+      [
+        "seg",
+        "seg",
+        "bin"
+      ],
+      [
+        "dp",
+        "dp"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "test": "fifo_tb",
+    "out": "full.svg",
+    "title": "Filling up: in_ready drops when count reaches 8",
+    "from": 20,
+    "to": 220,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "in_valid",
+        "in_valid"
+      ],
+      [
+        "in_ready",
+        "in_ready"
+      ],
+      [
+        "in_data",
+        "in_data",
+        "hex"
+      ],
+      [
+        "count",
+        "count",
+        "dec"
+      ],
+      [
+        "out_valid",
+        "out_valid"
+      ],
+      [
+        "out_ready",
+        "out_ready"
+      ],
+      [
+        "out_data",
+        "out_data",
+        "hex"
+      ]
+    ]
+  }
+]

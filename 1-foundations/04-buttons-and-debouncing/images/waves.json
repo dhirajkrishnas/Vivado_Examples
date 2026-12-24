@@ -1,0 +1,43 @@
+[
+  {
+    "test": "press_counter_tb",
+    "out": "bounce.svg",
+    "title": "One bouncy press: one clean pulse, several raw edges",
+    "from": 90,
+    "to": 900,
+    "signals": [
+      [
+        "btnU",
+        "btnU (pin)"
+      ],
+      [
+        "dut.raw",
+        "synchronised"
+      ],
+      [
+        "dut.up",
+        "pressed"
+      ],
+      [
+        "dut.clean_count",
+        "clean count",
+        "dec"
+      ],
+      [
+        "dut.raw_count",
+        "raw count",
+        "dec"
+      ]
+    ],
+    "marks": [
+      [
+        102,
+        "the contacts bounce"
+      ],
+      [
+        555,
+        "stable for 20 cycles: one pulse"
+      ]
+    ]
+  }
+]

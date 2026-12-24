@@ -1,0 +1,37 @@
+# Private coursework. Never published.
+Lab/
+
+# Everything the runner generates goes here.
+build/
+
+# Files Vivado and XSim drop when run by hand.
+.Xil/
+.vivado-ai/
+xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
+*.str
+*.dcp
+*.bit
+*.ltx
+*.vcd
+__pycache__/
+dfx_runtime.txt
+
+# Inside a lesson's vivado/ folder only the project file is kept.
+**/vivado/*
+!**/vivado/*.xpr
+
+# Of a block design only the drawing is kept. Vivado makes the rest from it.
+**/bd/*/*
+!**/bd/*/*.bd
+
+# Of an IP block only its settings are kept.
+**/ip/*/*
+!**/ip/*/*.xci
+!**/ip/*/*.prj
+
+# Results of the Tcl scripts that learners run by hand.
+**/tcl/output/

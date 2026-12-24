@@ -1,0 +1,30 @@
+[
+  {
+    "test": "rams_tb",
+    "out": "latency.svg",
+    "title": "LUT RAM answers at once, block RAM one clock later",
+    "from": 105140,
+    "to": 105240,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "ra",
+        "read_address",
+        "hex"
+      ],
+      [
+        "from_lut",
+        "LUT RAM",
+        "hex"
+      ],
+      [
+        "from_block",
+        "block RAM",
+        "hex"
+      ]
+    ]
+  }
+]

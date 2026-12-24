@@ -1,0 +1,47 @@
+[
+  {
+    "test": "lock_fsm_tb",
+    "out": "unlock.svg",
+    "title": "The right code after a wrong one",
+    "from": 500,
+    "to": 620,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "up",
+        "up"
+      ],
+      [
+        "left",
+        "left"
+      ],
+      [
+        "right",
+        "right"
+      ],
+      [
+        "entered",
+        "entered",
+        "dec"
+      ],
+      [
+        "mistakes",
+        "mistakes",
+        "dec"
+      ],
+      [
+        "open",
+        "open"
+      ]
+    ],
+    "marks": [
+      [
+        585,
+        "fourth correct press: open"
+      ]
+    ]
+  }
+]

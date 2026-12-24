@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 256" font-family="ui-monospace, Consolas, monospace" font-size="13" role="img">
+<title>One bouncy press: one clean pulse, several raw edges</title>
+<rect width="100%" height="100%" rx="6" fill="#ffffff"/>
+<line x1="150.0" y1="60" x2="150.0" y2="234" stroke="#d8dee4"/>
+<text x="150.0" y="249" text-anchor="middle" fill="#57606a" font-size="11">90 ns</text>
+<line x1="330.0" y1="60" x2="330.0" y2="234" stroke="#d8dee4"/>
+<text x="330.0" y="249" text-anchor="middle" fill="#57606a" font-size="11">252 ns</text>
+<line x1="510.0" y1="60" x2="510.0" y2="234" stroke="#d8dee4"/>
+<text x="510.0" y="249" text-anchor="middle" fill="#57606a" font-size="11">414 ns</text>
+<line x1="690.0" y1="60" x2="690.0" y2="234" stroke="#d8dee4"/>
+<text x="690.0" y="249" text-anchor="middle" fill="#57606a" font-size="11">576 ns</text>
+<line x1="870.0" y1="60" x2="870.0" y2="234" stroke="#d8dee4"/>
+<text x="870.0" y="249" text-anchor="middle" fill="#57606a" font-size="11">738 ns</text>
+<line x1="1050.0" y1="60" x2="1050.0" y2="234" stroke="#d8dee4"/>
+<text x="1050.0" y="249" text-anchor="middle" fill="#57606a" font-size="11">900 ns</text>
+<text x="138" y="82" text-anchor="end" fill="#24292f">btnU (pin)</text>
+<polyline points="150.0,86 163.3,86 163.3,68 211.1,68 211.1,86 253.3,86 253.3,68 301.1,68 301.1,86 343.3,86 343.3,68 391.1,68 391.1,86 433.3,86 433.3,68 1050.0,68" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="116" text-anchor="end" fill="#24292f">synchronised</text>
+<polyline points="150.0,120 177.8,120 177.8,102 222.2,102 222.2,120 266.7,120 266.7,102 322.2,102 322.2,120 355.6,120 355.6,102 411.1,102 411.1,120 444.4,120 444.4,102 1050.0,102" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="150" text-anchor="end" fill="#24292f">pressed</text>
+<polyline points="150.0,154 666.7,154 666.7,136 677.8,136 677.8,154 1050.0,154" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="184" text-anchor="end" fill="#24292f">clean count</text>
+<polygon points="150.0,179.0 154.0,170 673.8,170 677.8,179.0 673.8,188 154.0,188" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="413.9" y="183.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<polygon points="677.8,179.0 681.8,170 1046.0,170 1050.0,179.0 1046.0,188 681.8,188" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="863.9" y="183.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
+<text x="138" y="218" text-anchor="end" fill="#24292f">raw count</text>
+<polygon points="150.0,213.0 154.0,204 184.9,204 188.9,213.0 184.9,222 154.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="169.4" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<polygon points="188.9,213.0 192.9,204 273.8,204 277.8,213.0 273.8,222 192.9,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="233.3" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
+<polygon points="277.8,213.0 281.8,204 362.7,204 366.7,213.0 362.7,222 281.8,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="322.2" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">2</text>
+<polygon points="366.7,213.0 370.7,204 451.6,204 455.6,213.0 451.6,222 370.7,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="411.1" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">3</text>
+<polygon points="455.6,213.0 459.6,204 1046.0,204 1050.0,213.0 1046.0,222 459.6,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="752.8" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">4</text>
+<line x1="163.3" y1="21" x2="163.3" y2="234" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="168.3" y="18" text-anchor="start" fill="#bc4c00">the contacts bounce</text>
+<line x1="666.7" y1="39" x2="666.7" y2="234" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="671.7" y="36" text-anchor="start" fill="#bc4c00">stable for 20 cycles: one pulse</text>
+</svg>

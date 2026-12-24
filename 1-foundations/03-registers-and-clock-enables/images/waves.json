@@ -1,0 +1,34 @@
+[
+  {
+    "test": "chaser_board_tb",
+    "out": "chaser.svg",
+    "title": "The chaser moves only in cycles where step is 1",
+    "from": 60,
+    "to": 460,
+    "signals": [
+      [
+        "clk",
+        "clk"
+      ],
+      [
+        "dut.tick",
+        "tick"
+      ],
+      [
+        "dut.step",
+        "step"
+      ],
+      [
+        "led",
+        "led",
+        "hex"
+      ]
+    ],
+    "marks": [
+      [
+        155,
+        "step is 1 when the clock rises, so led moves"
+      ]
+    ]
+  }
+]

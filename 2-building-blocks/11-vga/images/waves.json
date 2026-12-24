@@ -1,0 +1,30 @@
+[
+  {
+    "test": "vga_timing_tb",
+    "out": "line.svg",
+    "title": "One line: picture, then a dark gap with the sync pulse",
+    "from": 32000,
+    "to": 66000,
+    "signals": [
+      [
+        "visible",
+        "visible"
+      ],
+      [
+        "hsync",
+        "hsync"
+      ],
+      [
+        "y",
+        "y",
+        "dec"
+      ]
+    ],
+    "marks": [
+      [
+        57600,
+        "the picture ends here; hsync follows"
+      ]
+    ]
+  }
+]

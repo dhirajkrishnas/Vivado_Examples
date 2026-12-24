@@ -1,0 +1,130 @@
+// Segment patterns for ASCII 0 to 127, as {g,f,e,d,c,b,a} with 0 = lit.
+// Seven segments cannot show K, M, V, W and X properly; these are the usual guesses.
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+7F
+3F  // -
+6F  // .
+7F
+40  // 0
+79  // 1
+24  // 2
+30  // 3
+19  // 4
+12  // 5
+02  // 6
+78  // 7
+00  // 8
+10  // 9
+7F
+7F
+7F
+37  // =
+7F
+7F
+7F
+08  // A
+03  // B
+46  // C
+21  // D
+06  // E
+0E  // F
+42  // G
+09  // H
+4F  // I
+61  // J
+0A  // K
+47  // L
+2A  // M
+2B  // N
+40  // O
+0C  // P
+18  // Q
+2F  // R
+12  // S
+07  // T
+41  // U
+63  // V
+15  // W
+09  // X
+11  // Y
+24  // Z
+7F
+7F
+7F
+7F
+77  // _
+7F
+08  // a
+03  // b
+46  // c
+21  // d
+06  // e
+0E  // f
+42  // g
+09  // h
+4F  // i
+61  // j
+0A  // k
+47  // l
+2A  // m
+2B  // n
+40  // o
+0C  // p
+18  // q
+2F  // r
+12  // s
+07  // t
+41  // u
+63  // v
+15  // w
+09  // x
+11  // y
+24  // z
+7F
+7F
+7F
+7F
+7F

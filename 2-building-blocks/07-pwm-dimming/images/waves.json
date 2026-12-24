@@ -1,0 +1,25 @@
+[
+  {
+    "test": "pwm_tb",
+    "out": "pwm.svg",
+    "title": "Duty 64 of 256: on for a quarter of the time",
+    "from": 165130,
+    "to": 167710,
+    "signals": [
+      [
+        "duty",
+        "duty",
+        "dec"
+      ],
+      [
+        "dut.count",
+        "count",
+        "dec"
+      ],
+      [
+        "out",
+        "out"
+      ]
+    ]
+  }
+]

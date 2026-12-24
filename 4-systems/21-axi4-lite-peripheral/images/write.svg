@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 424" font-family="ui-monospace, Consolas, monospace" font-size="13" role="img">
+<title>Writes. In the first one the data comes before the address</title>
+<rect width="100%" height="100%" rx="6" fill="#ffffff"/>
+<line x1="150.0" y1="24" x2="150.0" y2="402" stroke="#d8dee4"/>
+<text x="150.0" y="417" text-anchor="middle" fill="#57606a" font-size="11">150 ns</text>
+<line x1="330.0" y1="24" x2="330.0" y2="402" stroke="#d8dee4"/>
+<text x="330.0" y="417" text-anchor="middle" fill="#57606a" font-size="11">204 ns</text>
+<line x1="510.0" y1="24" x2="510.0" y2="402" stroke="#d8dee4"/>
+<text x="510.0" y="417" text-anchor="middle" fill="#57606a" font-size="11">258 ns</text>
+<line x1="690.0" y1="24" x2="690.0" y2="402" stroke="#d8dee4"/>
+<text x="690.0" y="417" text-anchor="middle" fill="#57606a" font-size="11">312 ns</text>
+<line x1="870.0" y1="24" x2="870.0" y2="402" stroke="#d8dee4"/>
+<text x="870.0" y="417" text-anchor="middle" fill="#57606a" font-size="11">366 ns</text>
+<line x1="1050.0" y1="24" x2="1050.0" y2="402" stroke="#d8dee4"/>
+<text x="1050.0" y="417" text-anchor="middle" fill="#57606a" font-size="11">420 ns</text>
+<text x="138" y="46" text-anchor="end" fill="#24292f">aclk</text>
+<polyline points="150.0,50 166.7,50 166.7,32 183.3,32 183.3,50 200.0,50 200.0,32 216.7,32 216.7,50 233.3,50 233.3,32 250.0,32 250.0,50 266.7,50 266.7,32 283.3,32 283.3,50 300.0,50 300.0,32 316.7,32 316.7,50 333.3,50 333.3,32 350.0,32 350.0,50 366.7,50 366.7,32 383.3,32 383.3,50 400.0,50 400.0,32 416.7,32 416.7,50 433.3,50 433.3,32 450.0,32 450.0,50 466.7,50 466.7,32 483.3,32 483.3,50 500.0,50 500.0,32 516.7,32 516.7,50 533.3,50 533.3,32 550.0,32 550.0,50 566.7,50 566.7,32 583.3,32 583.3,50 600.0,50 600.0,32 616.7,32 616.7,50 633.3,50 633.3,32 650.0,32 650.0,50 666.7,50 666.7,32 683.3,32 683.3,50 700.0,50 700.0,32 716.7,32 716.7,50 733.3,50 733.3,32 750.0,32 750.0,50 766.7,50 766.7,32 783.3,32 783.3,50 800.0,50 800.0,32 816.7,32 816.7,50 833.3,50 833.3,32 850.0,32 850.0,50 866.7,50 866.7,32 883.3,32 883.3,50 900.0,50 900.0,32 916.7,32 916.7,50 933.3,50 933.3,32 950.0,32 950.0,50 966.7,50 966.7,32 983.3,32 983.3,50 1000.0,50 1000.0,32 1016.7,32 1016.7,50 1033.3,50 1033.3,32 1050.0,32" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="80" text-anchor="end" fill="#24292f">awvalid</text>
+<polyline points="150.0,84 216.7,84 216.7,66 250.0,66 250.0,84 650.0,84 650.0,66 683.3,66 683.3,84 1050.0,84" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="114" text-anchor="end" fill="#24292f">awready</text>
+<polyline points="150.0,100 233.3,100 233.3,118 266.7,118 266.7,100 666.7,100 666.7,118 733.3,118 733.3,100 1050.0,100" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="148" text-anchor="end" fill="#24292f">wvalid</text>
+<polyline points="150.0,152 183.3,152 183.3,134 216.7,134 216.7,152 683.3,152 683.3,134 716.7,134 716.7,152 950.0,152 950.0,134 983.3,134 983.3,152 1050.0,152" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="182" text-anchor="end" fill="#24292f">wready</text>
+<polyline points="150.0,168 200.0,168 200.0,186 266.7,186 266.7,168 700.0,168 700.0,186 733.3,186 733.3,168 966.7,168 966.7,186 1050.0,186" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="216" text-anchor="end" fill="#24292f">bvalid</text>
+<polyline points="150.0,220 266.7,220 266.7,202 333.3,202 333.3,220 733.3,220 733.3,202 766.7,202 766.7,220 1050.0,220" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="250" text-anchor="end" fill="#24292f">bready</text>
+<polyline points="150.0,254 316.7,254 316.7,236 350.0,236 350.0,254 750.0,254 750.0,236 783.3,236 783.3,254 1050.0,254" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="284" text-anchor="end" fill="#24292f">arvalid</text>
+<polyline points="150.0,288 383.3,288 383.3,270 416.7,270 416.7,288 816.7,288 816.7,270 850.0,270 850.0,288 1050.0,288" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="318" text-anchor="end" fill="#24292f">rvalid</text>
+<polyline points="150.0,322 400.0,322 400.0,304 500.0,304 500.0,322 833.3,322 833.3,304 900.0,304 900.0,322 1050.0,322" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="352" text-anchor="end" fill="#24292f">rready</text>
+<polyline points="150.0,356 483.3,356 483.3,338 516.7,338 516.7,356 883.3,356 883.3,338 916.7,338 916.7,356 1050.0,356" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="386" text-anchor="end" fill="#24292f">rdata</text>
+<polygon points="150.0,381.0 154.0,372 396.0,372 400.0,381.0 396.0,390 154.0,390" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="275.0" y="385.5" text-anchor="middle" fill="#24292f" font-size="12">FF</text>
+<polygon points="400.0,381.0 404.0,372 829.3,372 833.3,381.0 829.3,390 404.0,390" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="616.7" y="385.5" text-anchor="middle" fill="#24292f" font-size="12">D609</text>
+<polygon points="833.3,381.0 837.3,372 1046.0,372 1050.0,381.0 1046.0,390 837.3,390" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="941.7" y="385.5" text-anchor="middle" fill="#24292f" font-size="12">D676</text>
+</svg>

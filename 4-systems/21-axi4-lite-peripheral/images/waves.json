@@ -1,0 +1,57 @@
+[
+  {
+    "test": "axi_panel_tb",
+    "out": "write.svg",
+    "title": "Writes. In the first one the data comes before the address",
+    "from": 150,
+    "to": 420,
+    "signals": [
+      [
+        "aclk",
+        "aclk"
+      ],
+      [
+        "s_axi_awvalid",
+        "awvalid"
+      ],
+      [
+        "s_axi_awready",
+        "awready"
+      ],
+      [
+        "s_axi_wvalid",
+        "wvalid"
+      ],
+      [
+        "s_axi_wready",
+        "wready"
+      ],
+      [
+        "s_axi_bvalid",
+        "bvalid"
+      ],
+      [
+        "s_axi_bready",
+        "bready"
+      ],
+      [
+        "s_axi_arvalid",
+        "arvalid"
+      ],
+      [
+        "s_axi_rvalid",
+        "rvalid"
+      ],
+      [
+        "s_axi_rready",
+        "rready"
+      ],
+      [
+        "s_axi_rdata",
+        "rdata",
+        "hex"
+      ]
+    ],
+    "marks": []
+  }
+]

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 308" font-family="ui-monospace, Consolas, monospace" font-size="13" role="img">
+<title>Reading bits. A line at half height means that nobody knows the value yet</title>
+<rect width="100%" height="100%" rx="6" fill="#ffffff"/>
+<line x1="150.0" y1="78" x2="150.0" y2="286" stroke="#d8dee4"/>
+<text x="150.0" y="301" text-anchor="middle" fill="#57606a" font-size="11">60 ns</text>
+<line x1="330.0" y1="78" x2="330.0" y2="286" stroke="#d8dee4"/>
+<text x="330.0" y="301" text-anchor="middle" fill="#57606a" font-size="11">94 ns</text>
+<line x1="510.0" y1="78" x2="510.0" y2="286" stroke="#d8dee4"/>
+<text x="510.0" y="301" text-anchor="middle" fill="#57606a" font-size="11">128 ns</text>
+<line x1="690.0" y1="78" x2="690.0" y2="286" stroke="#d8dee4"/>
+<text x="690.0" y="301" text-anchor="middle" fill="#57606a" font-size="11">162 ns</text>
+<line x1="870.0" y1="78" x2="870.0" y2="286" stroke="#d8dee4"/>
+<text x="870.0" y="301" text-anchor="middle" fill="#57606a" font-size="11">196 ns</text>
+<line x1="1050.0" y1="78" x2="1050.0" y2="286" stroke="#d8dee4"/>
+<text x="1050.0" y="301" text-anchor="middle" fill="#57606a" font-size="11">230 ns</text>
+<text x="138" y="100" text-anchor="end" fill="#24292f">clk</text>
+<polyline points="150.0,104 176.5,104 176.5,86 202.9,86 202.9,104 229.4,104 229.4,86 255.9,86 255.9,104 282.4,104 282.4,86 308.8,86 308.8,104 335.3,104 335.3,86 361.8,86 361.8,104 388.2,104 388.2,86 414.7,86 414.7,104 441.2,104 441.2,86 467.6,86 467.6,104 494.1,104 494.1,86 520.6,86 520.6,104 547.1,104 547.1,86 573.5,86 573.5,104 600.0,104 600.0,86 626.5,86 626.5,104 652.9,104 652.9,86 679.4,86 679.4,104 705.9,104 705.9,86 732.4,86 732.4,104 758.8,104 758.8,86 785.3,86 785.3,104 811.8,104 811.8,86 838.2,86 838.2,104 864.7,104 864.7,86 891.2,86 891.2,104 917.6,104 917.6,86 944.1,86 944.1,104 970.6,104 970.6,86 997.1,86 997.1,104 1023.5,104 1023.5,86 1050.0,86" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="134" text-anchor="end" fill="#24292f">cs_n at the pin</text>
+<polyline points="150.0,120 266.5,120 266.5,138 1050.0,138" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="168" text-anchor="end" fill="#24292f">sclk inside</text>
+<polyline points="150.0,154 335.3,154 335.3,172 441.2,172 441.2,154 547.1,154 547.1,172 652.9,172 652.9,154 758.8,154 758.8,172 864.7,172 864.7,154 970.6,154 970.6,172 1050.0,172" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="202" text-anchor="end" fill="#24292f">sclk at the pin</text>
+<polyline points="150.0,188 372.4,188 372.4,206 478.2,206 478.2,188 584.1,188 584.1,206 690.0,206 690.0,188 795.9,188 795.9,206 901.8,206 901.8,188 1007.6,188 1007.6,206 1050.0,206" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="236" text-anchor="end" fill="#24292f">data inside</text>
+<polyline points="150.0,231.0 457.1,231.0 457.1,222 621.2,222 621.2,231.0 668.8,231.0 668.8,240 832.9,240 832.9,231.0 880.6,231.0 880.6,222 1044.7,222 1044.7,231.0 1050.0,231.0" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="270" text-anchor="end" fill="#24292f">look</text>
+<polyline points="150.0,274 494.1,274 494.1,256 547.1,256 547.1,274 705.9,274 705.9,256 758.8,256 758.8,274 917.6,274 917.6,256 970.6,256 970.6,274 1050.0,274" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<line x1="335.3" y1="21" x2="335.3" y2="286" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="340.3" y="18" text-anchor="start" fill="#bc4c00">sclk falls</text>
+<line x1="441.2" y1="39" x2="441.2" y2="286" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="446.2" y="36" text-anchor="start" fill="#bc4c00">too early: still unknown</text>
+<line x1="547.1" y1="57" x2="547.1" y2="286" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="552.1" y="54" text-anchor="start" fill="#bc4c00">looks here</text>
+</svg>
