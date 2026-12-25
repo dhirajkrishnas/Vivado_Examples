@@ -4,7 +4,8 @@
 //   samples   . . . . . . . . . T . . . . . . . . . . . . .
 //                     <--PRE-->  <------ DEPTH - PRE ------>
 //
-// T, the first sample with trigger = 1, ends up at position PRE.
+// T, the first sample with trigger = 1, ends up at position PRE. The trigger must have
+// been 0 for PRE samples in a row before that.
 module logic_analyser #(
     parameter int WIDTH = 4,
     parameter int DEPTH = 1024,               // must be a power of two
@@ -49,10 +50,12 @@ module logic_analyser #(
                     full  <= 1'b0;
                     count <= '0;
                 end
-                // Without enough history, "before the trigger" would show old rubbish.
+                // Collect PRE samples from before the trigger first. A sample with trigger = 1
+                // starts this again. Otherwise a button that is still down from the last
+                // recording would start a new one, and the press itself would not be in it.
                 FILL: if (sample_en) begin
-                    count <= count + 1'b1;
-                    if (count == AW'(PRE - 1)) state <= WATCH;
+                    count <= trigger ? '0 : count + 1'b1;
+                    if (!trigger && count == AW'(PRE - 1)) state <= WATCH;
                 end
                 WATCH: if (sample_en && trigger) begin
                     state <= AFTER;

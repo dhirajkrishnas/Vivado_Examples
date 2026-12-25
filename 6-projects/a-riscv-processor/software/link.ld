@@ -12,3 +12,4 @@ SECTIONS {
     _bss_end = .;
     _stack_top = 16K;
 }
+ASSERT(_bss_end + 1K <= _stack_top, "The program is too large: fewer than 1 KB of the 16 KB are left for the stack.")

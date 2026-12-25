@@ -38,6 +38,8 @@ module pcie_target (
     enum logic [2:0] {WORDS_01, WORDS_23, SKIP, LOOK_UP, ANSWER_01, ANSWER_23} state;
     logic [7:0]  kind;
     logic [9:0]  length;
+    logic [2:0]  traffic_class;               // the answer must repeat these two
+    logic [1:0]  attributes;
     logic [15:0] asked_by;
     logic [7:0]  tag;
     logic [3:0]  bytes;                       // which of the four bytes are meant
@@ -86,6 +88,8 @@ module pcie_target (
             WORDS_01: if (rx_valid) begin
                 kind     <= rx_data[31:24];
                 length   <= rx_data[9:0];
+                traffic_class <= rx_data[22:20];
+                attributes    <= rx_data[13:12];
                 asked_by <= rx_data[63:48];
                 tag      <= rx_data[47:40];
                 bytes    <= rx_data[35:32];
@@ -129,7 +133,8 @@ module pcie_target (
         tx_last  = (state == ANSWER_23);
         if (state != ANSWER_23) begin
             tx_data = {my_id, good ? 3'b000 : 3'b001, 1'b0, good ? amount : 12'd4,     // 001: "I cannot do that"
-                       good ? ANSWER_WITH_DATA : ANSWER_EMPTY, 14'd0, good ? 10'd1 : 10'd0};
+                       good ? ANSWER_WITH_DATA : ANSWER_EMPTY,
+                       1'b0, traffic_class, 6'd0, attributes, 2'd0, good ? 10'd1 : 10'd0};
             tx_keep = 8'hFF;
         end else begin
             tx_data = {turn(value), asked_by, tag, 1'b0, address[6:2], good ? first : 2'b00};

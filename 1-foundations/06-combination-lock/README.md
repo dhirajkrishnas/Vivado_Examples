@@ -17,10 +17,12 @@ stateDiagram-v2
     ENTRY --> OPEN: 4 presses, all correct
     ENTRY --> ALARM: third wrong code in a row
     OPEN --> ENTRY: DOWN pressed
-    ALARM --> ENTRY: 5 seconds later
+    ALARM --> ENTRY: 5 ticks later
 ```
 
 Draw this *before* writing Verilog. If you cannot draw it, you cannot code it.
+
+A tick comes once a second. It does not wait for the alarm, so the alarm lasts between 4 and 5 seconds.
 
 ## The design
 
@@ -29,8 +31,10 @@ Draw this *before* writing Verilog. If you cannot draw it, you cannot code it.
 - **States have names.** `localparam` turns `2'd1` into `OPEN`. Your future self will be grateful.
 - **Data that is only counted is not a state.** The number of presses lives in `entered`, and a
   wrong press in `wrong`. Making a state of every combination would need dozens.
-- **There is a `default`.** Two bits can hold four values and only three are used. If the fourth
-  ever appears, the lock goes back to ENTRY instead of hanging.
+- **There is a `default`.** Two bits can hold four values and only three are used, so the code says what
+  the fourth one does. Do not count on it in the chip: no rule leads to that value, so Vivado may
+  leave the line out. A lock that must recover from a disturbed flip-flop needs
+  `(* fsm_safe_state = "default_state" *)` in front of `reg [1:0] state;`.
 - **It does not leak.** A wrong press gives no reaction until the fourth one, so nobody can
   guess the code one step at a time.
 
@@ -40,9 +44,10 @@ Draw this *before* writing Verilog. If you cannot draw it, you cannot code it.
 
 Open [`vivado/06-combination-lock.xpr`](vivado). [`lock_fsm_tb`](tb/lock_fsm_tb.v) tries all 81 codes
 that three buttons can make and checks that exactly one opens the lock. Then it tests what
-people forget: the right code *during* the alarm, and the right code *after* a wrong one.
+people forget: the right code *during* the alarm, the right code *after* a wrong one (in the picture),
+and three wrong codes that are *not* in a row.
 
-**Find the bug:** make `sim_bug` active. The 81-code test passes. Which one does not?
+**Find the bug:** make `sim_bug` active. The 81-code test passes. Which is the first that does not?
 
 <details><summary>Answer</summary>
 

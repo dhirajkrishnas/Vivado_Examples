@@ -42,7 +42,7 @@ with "I cannot do that".
 
 ## Simulate
 
-Open [`vivado/29-pci-express.xpr`](vivado). The testbench is the computer. It writes single bytes, reads them back and also asks for things that the card does not have.
+Open [`vivado/29-pci-express.xpr`](vivado). The testbench is the computer. It writes single bytes, reads them back and also asks for things that the card cannot do.
 
 **Find the bug:** make `sim_bug` active.
 
@@ -58,10 +58,20 @@ The testbench speaks to `pcie_target` directly, not through the IP block. To see
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `pcie_board` | 471 | 885 | 8 | 0 | +0.88 ns | 321 MHz | passed |
+| `pcie_board` | 468 | 900 | 8 | 0 | +0.44 ns | 281 MHz | passed |
 <!-- results:end -->
 
-**On a board:** program the flash memory of the card, not only the chip: it must be awake before the computer looks for cards. Under Linux, `lspci -d 10ee:` then shows it. Find its address in the output of `lspci -v`, and use it here:
+**On a board** (nobody has tried this yet): the card must be awake before the computer looks for cards, about a tenth of a second after the power comes on. So the design must be in the flash memory of the card. With the normal settings, loading it
+from there would take about ten seconds. The last lines of [`litefury.xdc`](constraints/litefury.xdc) should make it much faster.
+
+1. **Generate Bitstream**. Then **Tools** → **Generate Memory Configuration File**: format *MCS*, size 16 MB, interface *SPIx4*, and load the `.bit` file at address 0.
+2. Connect a JTAG cable. In the Hardware Manager, right-click the chip → **Add Configuration Memory Device**. The sample project of the card uses `s25fl256sxxxxxx0-spi-x1_x2_x4`.
+3. Program it with the `.mcs` file. Then switch the computer *off* and on again: a restart alone does not load the FPGA from its flash.
+
+Under Linux, `lspci -d 10ee:` then shows the card. If it does not, restart the computer without switching it off. The FPGA keeps its design, so if the card appears now,
+it was probably too late before.
+
+Find its address in the output of `lspci -v`, and use it here:
 
 ```text
 sudo setpci -d 10ee: COMMAND=0x02          # allow access to the card's memory

@@ -1,5 +1,7 @@
-# Creates the DDR3 controller from its settings file. In the window this is the Memory
-# Interface Generator with "Import settings". Runs inside an open project.
+# Creates the DDR3 controller from its settings file, without the pages of the Memory
+# Interface Generator. Runs inside an open project.
+#
+# The controller keeps a copy of the settings, mig_a.prj, and reads only that one.
 if {![info exists lesson]} { set lesson [file dirname [file dirname [file normalize [info script]]]] }
 
 create_ip -vlnv xilinx.com:ip:mig_7series -module_name ddr3 -dir $lesson/ip

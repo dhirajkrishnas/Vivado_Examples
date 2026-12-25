@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 // 1000 pulses in, 1000 pulses out, each exactly one cycle long: from a fast clock
-// to a slow one, then the other way round.
+// to a slow one, then the other way round. A reset must not look like a pulse.
 module pulse_crossing_tb;
     reg from_clk = 0, to_clk = 0, from_rst = 1, pulse_in = 0;
     reg slow_receiver = 1;
@@ -28,12 +28,31 @@ module pulse_crossing_tb;
         end
     endtask
 
+    // After an odd number of pulses "toggle" is 1. A reset at that moment must stay invisible.
+    task reset_after_one_pulse;
+        begin
+            received = 0;
+            @(negedge from_clk) pulse_in = 1;
+            @(negedge from_clk) pulse_in = 0;
+            #200;
+            @(negedge from_clk) from_rst = 1;
+            #200;
+            @(negedge from_clk) from_rst = 0;
+            #200;
+            if (received != 1) begin
+                $display("  one pulse and a reset gave %0d pulses", received);
+                errors = errors + 1;
+            end
+        end
+    endtask
+
     initial begin
         #100 from_rst = 0;
         #100 send_all;
         slow_receiver = 0;
         #100 send_all;
-        if (errors == 0) $display("PASS: pulse_crossing_tb (2 x 1000 pulses)");
+        reset_after_one_pulse;
+        if (errors == 0) $display("PASS: pulse_crossing_tb (2 x 1000 pulses, no false one)");
         else             $display("FAIL: pulse_crossing_tb (%0d errors)", errors);
         $finish;
     end

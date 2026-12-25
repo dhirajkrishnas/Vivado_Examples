@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 // Plays the computer, one packet at a time: writes of single bytes, reads, and questions
-// that the card does not support. The other side is slow at random moments.
+// and writes that the card does not support. The other side is slow at random moments.
 module pcie_target_tb;
     localparam logic [15:0] CARD = 16'h0300, COMPUTER = 16'h0018;
     logic clk = 0, rst = 1, rx_valid = 0, rx_last = 0, rx_ready, tx_valid, tx_last, tx_ready = 0;
@@ -59,12 +59,15 @@ module pcie_target_tb;
 
     // Asks for one word, or for whatever "head" says. Leaves the answer in "a".
     logic [7:0] tag = 0;
+    logic [2:0] traffic_class;                // two fields that the answer must repeat
+    logic [1:0] attributes;
     task ask(input logic [31:0] head, input logic [31:0] address, input logic [3:0] be, input logic more_words);
         int count;
         a_size = 0;
         tag = 8'($urandom);
+        {traffic_class, attributes} = (head[28:24] == 0) ? 5'($urandom) : 5'd0;      // only for memory
         w.delete();
-        w.push_back(head); w.push_back({COMPUTER, tag, 4'h0, be});
+        w.push_back(head | {9'd0, traffic_class, 6'd0, attributes, 12'd0}); w.push_back({COMPUTER, tag, 4'h0, be});
         if (more_words) w.push_back(32'h0000_0001);           // the upper half of a 64-bit address
         w.push_back(address);
         count = answers;
@@ -72,6 +75,8 @@ module pcie_target_tb;
         repeat (60) if (answers == count) @(negedge clk);
         if (answers != count + 1) complain("no answer: a real computer would hang now");
         if (a_size < 3) complain("the answer is too short");
+        if (a[0][22:20] != traffic_class || a[0][13:12] != attributes) complain("the answer has another traffic class or other attributes");
+        a[0][22:20] = 0; a[0][13:12] = 0;     // checked; the rest is easier to compare without them
         if (a[1][31:16] != CARD)     complain("the answer does not say who sends it");
         if (a[2][31:16] != COMPUTER) complain("the answer goes to somebody else");
         if (a[2][15:8] != tag)       complain("the answer belongs to another question (wrong tag)");
@@ -96,7 +101,25 @@ module pcie_target_tb;
         if (a[0] != 32'h0A00_0000 || a[1][15:13] != 3'b001 || a_size != 3) complain({what, " must be refused politely"});
     endtask
 
-    logic [31:0] model, v, t1;
+    logic [31:0] model;                       // what SCRATCH must hold
+
+    // Writes that the card cannot do. It must ignore them, and nobody may get an answer.
+    task ignored(input string what, input logic [31:0] head, input int words, input logic more_words);
+        int count;
+        count = answers;
+        w.delete();
+        w.push_back(head); w.push_back({COMPUTER, 8'h00, (words > 1) ? 8'hFF : 8'h0F});
+        if (more_words) w.push_back(32'h0000_0004);           // a careless card takes this for the address
+        w.push_back(32'hF7C0_0004);                           // LEDS, and SCRATCH behind it
+        for (int i = 0; i < words; i++) w.push_back(32'h0000_0001);     // looks like the start of a question
+        send();
+        repeat (60) @(negedge clk);
+        if (answers != count) complain({what, " got an answer"});
+        if (leds != 4'hA)     complain({what, " changed the LEDs"});
+        read(32'hF7C0_0008, 4'hF, model);                     // unchanged, and the card still listens
+    endtask
+
+    logic [31:0] v, t1;
     logic [3:0]  be;
     initial begin
         repeat (5) @(negedge clk);
@@ -128,6 +151,9 @@ module pcie_target_tb;
         ask(32'h2000_0001, 32'hF7C0_0000, 4'hF, 1); refused("a read with a 64-bit address");
         ask(32'h0200_0001, 32'h0000_0000, 4'hF, 0); refused("an old I/O read");
         read(32'hF7C0_0008, 4'hF, model);
+        ignored("a write of two words", 32'h4000_0002, 2, 0);
+        ignored("a write of seven words", 32'h4000_0007, 7, 0);
+        ignored("a write with a 64-bit address", 32'h6000_0001, 1, 1);
 
         $display("  %0d questions answered", reads);
         if (errors == 0) $display("PASS: pcie_target_tb");

@@ -1,0 +1,23 @@
+name: Something is wrong or hard to understand
+description: A mistake in a lesson, a test that fails, a project that does not open, an unclear sentence.
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson or page
+      placeholder: "05, or docs/setup.md"
+    validations:
+      required: true
+  - type: input
+    id: vivado
+    attributes:
+      label: Vivado version
+      description: Only if it is about Vivado.
+      placeholder: "2025.2 on Windows"
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      description: What you did, what you expected, and what happened. Copy the message from Vivado. Leave out personal data, such as your name in a folder path.
+    validations:
+      required: true

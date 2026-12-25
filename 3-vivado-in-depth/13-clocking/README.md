@@ -46,8 +46,8 @@ whole picture. `pixel_clock_tb` uses Vivado's own model of the MMCM and measures
 
 <details><summary>Answer</summary>
 
-`or posedge async_rst` is missing, so the reset waits for a clock edge. Without a clock there is no reset. On a board this
-shows up as "it sometimes does not start when I switch it on".
+`or posedge async_rst` is missing, so the reset waits for a clock edge. Without a clock there is no reset. If the clock stops while
+the design is running, the design freezes with its outputs in whatever state they were, and even the reset button does nothing.
 </details>
 
 ## Build

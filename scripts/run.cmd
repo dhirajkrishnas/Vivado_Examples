@@ -10,6 +10,12 @@ for %%I in (vivado.bat) do if not "%%~$PATH:I"=="" (
   for %%J in ("%%~dp$PATH:I..") do set "VIVADO_DIR=%%~fJ"
   goto found
 )
+rem The version of this course first, then the newest of the others.
+for %%R in (C:\AMDDesignTools D:\AMDDesignTools C:\Xilinx D:\Xilinx) do (
+  for %%P in (%%R\2025.2\Vivado %%R\2025.2.1\Vivado %%R\Vivado\2025.2) do (
+    if exist "%%P\bin\vivado.bat" (set "VIVADO_DIR=%%P" & goto found)
+  )
+)
 for %%R in (C:\AMDDesignTools D:\AMDDesignTools C:\Xilinx D:\Xilinx) do (
   for /f "delims=" %%V in ('dir /b /ad /o-n "%%R\20*" 2^>nul') do (
     if exist "%%R\%%V\Vivado\bin\vivado.bat" (set "VIVADO_DIR=%%R\%%V\Vivado" & goto found)
@@ -27,6 +33,7 @@ if not exist "%VIVADO_DIR%\bin\xtclsh.bat" (
   echo VIVADO_DIR is "%VIVADO_DIR%", but there is no bin\xtclsh.bat in it.
   exit /b 1
 )
+if "%VIVADO_DIR:2025.2=%"=="%VIVADO_DIR%" echo Note: using "%VIVADO_DIR%". This course is tested with Vivado 2025.2.
 if not exist "%ROOT%build" mkdir "%ROOT%build"
 rem xtclsh.bat always returns 0, so run.tcl leaves its exit code in a file.
 set "RUN_STATUS_FILE=%ROOT%build\status-%RANDOM%%RANDOM%.txt"

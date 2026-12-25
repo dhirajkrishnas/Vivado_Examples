@@ -16,7 +16,7 @@ module bcd_counter #(
         carry = enable;
         for (i = 0; i < DIGITS; i = i + 1) begin
             if (carry) next[4*i +: 4] = (value[4*i +: 4] == 4'd9) ? 4'd0 : value[4*i +: 4] + 4'd1;
-            carry = (value[4*i +: 4] == 4'd9);
+            carry = enable && (value[4*i +: 4] == 4'd9);
         end
     end
 

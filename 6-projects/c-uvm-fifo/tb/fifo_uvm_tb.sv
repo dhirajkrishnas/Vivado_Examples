@@ -8,7 +8,7 @@ module fifo_uvm_tb;
     always #5 clk = ~clk;
 
     fifo_if bus (clk);
-    sync_fifo #(.WIDTH(8), .DEPTH(16)) dut (
+    sync_fifo #(.WIDTH(8), .DEPTH(DEPTH)) dut (
         .clk, .rst(bus.rst),
         .in_data(bus.in_data), .in_valid(bus.in_valid), .in_ready(bus.in_ready),
         .out_data(bus.out_data), .out_valid(bus.out_valid), .out_ready(bus.out_ready), .count(bus.count)

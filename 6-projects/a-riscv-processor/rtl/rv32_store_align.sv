@@ -1,5 +1,6 @@
 // Memory is 32 bits wide, but programs also write single bytes and halves. This
 // copies the value to every place it could go and says which bytes to write.
+// As for loads, a word must start at a multiple of 4 and a half at a multiple of 2.
 module rv32_store_align (
     input  logic [31:0] value,
     input  logic [1:0]  offset,                     // the two lowest address bits

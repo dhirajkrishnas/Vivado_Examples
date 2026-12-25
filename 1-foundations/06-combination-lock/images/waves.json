@@ -3,8 +3,8 @@
     "test": "lock_fsm_tb",
     "out": "unlock.svg",
     "title": "The right code after a wrong one",
-    "from": 500,
-    "to": 620,
+    "from": 8550,
+    "to": 8730,
     "signals": [
       [
         "clk",
@@ -39,8 +39,12 @@
     ],
     "marks": [
       [
-        585,
-        "fourth correct press: open"
+        8625,
+        "fourth press of a wrong code: one mistake"
+      ],
+      [
+        8705,
+        "fourth press of the right code: open"
       ]
     ]
   }

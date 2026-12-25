@@ -34,6 +34,10 @@ module lock_board_tb;
         end
     endtask
 
+    task expect_led(input [15:0] want);
+        if (led !== want) begin $display("  led=%b, expected %b", led, want); errors = errors + 1; end
+    endtask
+
     localparam [3:0] U = 8, L = 4, R = 2, D = 1;
     initial begin
         repeat (5) @(negedge clk); btnC = 0;
@@ -42,9 +46,12 @@ module lock_board_tb;
         expect_word({7'h40, 7'h40, 7'h08, 7'h08}, "--__");
         press(L); press(R);
         expect_word({7'h3F, 7'h73, 7'h79, 7'h54}, "OPEN");
+        expect_led(16'h0000);
         press(D);
         expect_word({4{7'h08}}, "____");
-        repeat (12) press(L);
+        repeat (4) press(L);  expect_led(16'h0001);        // led[1:0] counts the mistakes
+        repeat (4) press(L);  expect_led(16'h0002);
+        repeat (4) press(L);  expect_led(16'hFFFC);        // and the rest show the alarm
         expect_word({7'h6D, 7'h78, 7'h3F, 7'h73}, "STOP");
         if (errors == 0) $display("PASS: lock_board_tb");
         else             $display("FAIL: lock_board_tb (%0d errors)", errors);

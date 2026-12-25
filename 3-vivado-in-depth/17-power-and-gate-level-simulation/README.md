@@ -57,7 +57,21 @@ simulates differently from what it builds.
 
 1. In **Settings** → **Simulation** → the *Simulation* tab, set `xsim.simulate.saif` to a file name, and turn on `xsim.simulate.saif_all_signals`.
 2. Run the simulation above again. It writes the activity of every wire into that file.
-3. In the implemented design: **Report Power** → *Switching* tab → choose the file.
+3. Open the implemented design of the same run: **Report Power** → *Switching* tab → choose the file.
+
+That was `loudness_gated`. Now the same for `loudness_always`. Its run is `impl_1`, but the [testbench](tb/loudness_tb.sv) tests `loudness_gated` unless you define
+the macro `DUT`:
+
+1. Right-click `impl_1` → **Make Active**, and launch it.
+2. Type this in the Tcl Console. (The same setting is in **Settings** → **Simulation** → *Compilation* tab → *Verilog options*.)
+
+   ```tcl
+   set_property verilog_define {DUT=loudness_always} [get_filesets sim_1]
+   ```
+
+3. Give `xsim.simulate.saif` a second file name, and repeat steps 2 and 3 of the first list with this run.
+
+To go back, make `impl_loudness_gated` active and set `verilog_define` to `{}`.
 
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks | Dynamic power |
@@ -73,7 +87,7 @@ Look at the *Confidence level* in the report. It says how much of the number was
 
 ## Try it yourself
 
-1. Change the test so that a set arrives in every cycle. How large is the difference between the two now?
+1. Change the test so that a set arrives in every cycle, and measure both designs again. How large is the difference between the two now?
 2. *Static* power flows even when nothing moves. Find it in the report. Which setting does it depend on most?
 3. Look at the power of `chacha_block` from lesson 16. Which part uses the most?
 

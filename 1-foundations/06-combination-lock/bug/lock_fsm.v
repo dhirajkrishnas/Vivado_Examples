@@ -74,7 +74,7 @@ module lock_fsm #(
                     if (ticks_left == 1) state <= ENTRY;
                 end
 
-                default: state <= ENTRY;                // never stay in an unused state
+                default: state <= ENTRY;                // the unused value; see the README
             endcase
         end
     end

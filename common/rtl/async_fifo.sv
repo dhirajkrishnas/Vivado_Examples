@@ -8,7 +8,7 @@
 // step, so the other side sees either the old value or the new one. Both are safe.
 module async_fifo #(
     parameter int WIDTH = 8,
-    parameter int DEPTH = 16                  // must be a power of two
+    parameter int DEPTH = 16                  // must be a power of two, at least 4
 ) (
     input  logic             wr_clk,
     input  logic             wr_rst,

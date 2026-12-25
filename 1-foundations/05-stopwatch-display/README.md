@@ -18,6 +18,8 @@ picture, `an=1011` selects the third digit from the right and `dp` is low there:
 
 ## The design
 
+`btnU` starts and stops the watch. `btnC` sets it back to zero.
+
 ```mermaid
 flowchart LR
     btn[btnU] --> deb[debouncer] --> run[running?] --> cnt
@@ -37,9 +39,13 @@ always @(posedge clk)  // remember it.       registers,   uses <=
 
 ## Simulate
 
-Open [`vivado/05-stopwatch-display.xpr`](vivado). [`stopwatch_tb`](tb/stopwatch_tb.v) does what
-your eye does: it watches `an` and `seg` and turns the patterns back into numbers. It tests the
-design through its *pins*, so it would still work if you rewrote everything inside.
+Open [`vivado/05-stopwatch-display.xpr`](vivado). The first run uses `bcd_counter_tb`, which counts
+from 0000 to 9999 and over the top. Then right-click `stopwatch_tb` in *Simulation Sources* → **Set as
+Top**, and simulate again.
+
+[`stopwatch_tb`](tb/stopwatch_tb.v) does what your eye does: it watches `an` and `seg` and turns the
+patterns back into numbers. It tests the design through its *pins*, so it would still work if you
+rewrote everything inside.
 
 ```text
   ran for 1.23 s of stopwatch time, display shows 01.23

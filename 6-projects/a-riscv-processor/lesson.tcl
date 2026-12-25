@@ -5,7 +5,7 @@ set rtl         {@synchronizer.v @uart_tx.v
                  rtl/program_memory.sv rtl/computer.sv rtl/speed_single.sv rtl/speed_pipeline.sv}
 set top         computer
 set constraints {constraints/basys3.xdc}
-set tests       {compare_tb riscv_tests_tb computer_tb}
+set tests       {compare_tb riscv_tests_tb unknown_tb computer_tb}
 set data        {software/program.mem tests/riscv_tests.mem}
 set bug         {bug/rv32_pipeline.sv}
 set measure     {speed_single speed_pipeline}

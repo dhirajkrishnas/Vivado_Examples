@@ -23,6 +23,10 @@ set_property -dict {PACKAGE_PIN J14  IOSTANDARD LVCMOS33} [get_ports {eth_txd[1]
 set_property -dict {PACKAGE_PIN J13  IOSTANDARD LVCMOS33} [get_ports {eth_txd[2]}]
 set_property -dict {PACKAGE_PIN H17  IOSTANDARD LVCMOS33} [get_ports {eth_txd[3]}]
 
+## COL tells the chip its address during the reset, and must be 1 then. No other resistor on
+## the board pulls it up (schematic of the Arty A7), and an unused pin would pull it down.
+set_property -dict {PACKAGE_PIN D17  IOSTANDARD LVCMOS33 PULLUP true} [get_ports {eth_col}]
+
 ## Three clocks: ours, and two that the Ethernet chip sends
 create_clock -name clk    -period 10.000 [get_ports clk]
 create_clock -name rx_clk -period 40.000 [get_ports eth_rx_clk]
@@ -42,7 +46,7 @@ set_max_delay -datapath_only 40.000 -from [get_clocks tx_clk] -to [get_clocks rx
 set_max_delay -datapath_only 10.000 -from [get_clocks clk]    -to [get_clocks {rx_clk tx_clk}]
 
 ## Slow or without a clock of their own
-set_false_path -from [get_ports ck_rst]
+set_false_path -from [get_ports {ck_rst eth_col}]
 set_false_path -to   [get_ports {led[*] eth_rstn eth_ref_clk}]
 
 set_property CFGBVS VCCO [current_design]

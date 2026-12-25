@@ -25,7 +25,7 @@ foreach s [expr {$only ne "" ? $only : {sim_1 sim_bug}}] {
     close_sim -quiet
     set text [read_file [file join $folder [file tail [dict get $L dir]].sim $s behav xsim simulate.log]]
     puts "@@ [string map {\n "\n@@ "} [interesting $text]]"
-    set passed [regexp -line "^PASS: $test" $text]
+    set passed [says_pass $test $text]
     set failed [regexp -line "^FAIL: $test" $text]
     if {$s eq "sim_1" && !$passed} { set ok 0; puts "@@   $test did not pass." }
     if {$s eq "sim_bug"} {

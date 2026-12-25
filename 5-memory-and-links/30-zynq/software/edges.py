@@ -1,6 +1,7 @@
 """Runs on the ARM processor of a PYNQ-Z2 with the PYNQ system, as a program or in a notebook.
 
 Copy next to this file: zynq_board.bit, and system.hwh under the name zynq_board.hwh.
+It must run as root, because it loads a design into the FPGA. Notebooks do.
 Not tried on a real board yet.
 """
 import time

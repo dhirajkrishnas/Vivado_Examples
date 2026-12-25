@@ -12,12 +12,16 @@ create_generated_clock -name adc_sclk -source [get_pins {u_board/u_reader/sclk_r
 set_input_delay -clock adc_sclk -clock_fall -max 14.0 [get_ports adc_miso]
 set_input_delay -clock adc_sclk -clock_fall -min  5.0 [get_ports adc_miso]
 
-## This version looks at the second edge, 20 ns after sclk falls.
+## This version looks at the second edge, 20 ns after sclk falls. adc_timing.xdc
+## explains why the hold line needs -end.
 set_multicycle_path -setup 2 -from [get_clocks adc_sclk] -to [get_clocks clk]
-set_multicycle_path -hold  1 -from [get_clocks adc_sclk] -to [get_clocks clk]
+set_multicycle_path -hold  1 -end -from [get_clocks adc_sclk] -to [get_clocks clk]
 
 ## cs_n changes only together with a rising edge of sclk: 20 ns before the next
 ## falling edge, and 20 ns after the last one.
+## Here the launching clock, clk, is the fast one, so both lines count in its periods
+## (-start). Hold 1 would check at the falling edge itself. The two extra cycles say that
+## cs_n stays still for another 20 ns.
 set_output_delay -clock adc_sclk -clock_fall -max 10.0 [get_ports adc_cs_n]
 set_output_delay -clock adc_sclk -clock_fall -min -5.0 [get_ports adc_cs_n]
 set_multicycle_path -setup 2 -start -from [get_clocks clk] -to [get_clocks adc_sclk]

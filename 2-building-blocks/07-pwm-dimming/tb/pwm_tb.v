@@ -20,7 +20,7 @@ module pwm_tb;
                 @(negedge clk);
                 on = on + out;
             end
-            if (on != d) begin
+            if (on !== d) begin                     // !== also catches an output that is unknown (x)
                 if (errors < 5) $display("  duty %0d: on for %0d of 256 cycles", d, on);
                 errors = errors + 1;
             end

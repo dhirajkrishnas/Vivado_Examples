@@ -1,17 +1,19 @@
-// A 32-bit plus_adder between two rows of registers. Vivado measures delay from
+// A wide plus_adder between two rows of registers. Vivado measures delay from
 // register to register, so this is how to find out how fast the adder is.
-module plus_adder_timed (
-    input  wire        clk,
-    input  wire [31:0] a,
-    input  wire [31:0] b,
-    output reg  [32:0] sum
+module plus_adder_timed #(
+    parameter WIDTH = 32
+) (
+    input  wire             clk,
+    input  wire [WIDTH-1:0] a,
+    input  wire [WIDTH-1:0] b,
+    output reg  [WIDTH:0]   sum
 );
-    reg  [31:0] a_reg, b_reg;
-    wire [32:0] result;
+    reg  [WIDTH-1:0] a_reg, b_reg;
+    wire [WIDTH:0]   result;
 
-    plus_adder #(.WIDTH(32)) u_adder (
+    plus_adder #(.WIDTH(WIDTH)) u_adder (
         .a(a_reg), .b(b_reg), .carry_in(1'b0),
-        .sum(result[31:0]), .carry_out(result[32])
+        .sum(result[WIDTH-1:0]), .carry_out(result[WIDTH])
     );
 
     always @(posedge clk) begin

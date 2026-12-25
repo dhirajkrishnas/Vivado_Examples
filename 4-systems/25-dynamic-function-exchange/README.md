@@ -53,7 +53,7 @@ The project in `vivado/` builds the board with the running light, as a normal de
 | `dfx_board` | 22 | 58 | 0 | 0 | +6.17 ns | 261 MHz | passed |
 <!-- results:end -->
 
-The exchange needs its own flow, and here a script is easier to follow than the mouse. In the Tcl Console:
+The exchange needs its own flow, and here a script is easier to follow than the mouse. The script needs no project, so first choose **File** → **Close Project**. Then, in the Tcl Console:
 
 ```tcl
 cd <the tcl folder of this lesson>
@@ -79,12 +79,13 @@ It works in this order:
 | `wave_effect_area_partial.bit` | Part of the chip | 229,186 bytes |
 <!-- dfx:end -->
 
-A partial bitstream has the size of its rectangle, not of the logic inside. A smaller Pblock loads faster.
+A partial bitstream has the size of its rectangle, not of the logic inside. A narrower Pblock loads faster. This chip is rewritten in columns that are as high as a whole clock region
+(50 slices), so a flatter one gains nothing.
 
 ## Look inside
 
 Open `tcl/output/config_wave.dcp` with **File** → **Checkpoint** → **Open**, then `config_count.dcp`. In the *Device* window, the static cells are in the same place in both.
-The orange ones are locked.
+In `config_count.dcp` they are orange: the script locked them before it placed the second effect.
 
 ## On a board
 
@@ -99,7 +100,7 @@ port through which the chip programs itself.
 ## Try it yourself
 
 1. Write a third effect. Which steps of the script must run again, and which not?
-2. Make the Pblock half as high. What happens to the size of the partial bitstream?
+2. Make the Pblock half as wide. What happens to the size of the partial bitstream? Then make it half as high in place of that. What does Vivado do with your rectangle?
 3. Give one effect an extra output. At which step does Vivado complain?
 
 **Next:** [26 · DDR3 memory](../../5-memory-and-links/26-ddr3-memory)

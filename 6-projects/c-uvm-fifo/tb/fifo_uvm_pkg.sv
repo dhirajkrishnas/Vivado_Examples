@@ -4,6 +4,14 @@ package fifo_uvm_pkg;
     import uvm_pkg::*;
     `include "uvm_macros.svh"
 
+    localparam int DEPTH = 16;
+
+    // What the FIFO says about itself in one clock cycle.
+    typedef struct packed {
+        logic       in_ready, out_valid;
+        logic [4:0] count;
+    } fifo_state;
+
     // ---- What moves around: one clock cycle of wishes ----
     class fifo_item extends uvm_sequence_item;
         rand bit [7:0] data;
@@ -76,7 +84,8 @@ package fifo_uvm_pkg;
     class fifo_monitor extends uvm_monitor;
         `uvm_component_utils(fifo_monitor)
         virtual fifo_if vif;
-        uvm_analysis_port #(bit [7:0]) written, taken;
+        uvm_analysis_port #(bit [7:0])  written, taken;
+        uvm_analysis_port #(fifo_state) state;
         int unsigned level;
 
         covergroup traffic;
@@ -92,6 +101,7 @@ package fifo_uvm_pkg;
             super.new(name, parent);
             written = new("written", this);
             taken   = new("taken", this);
+            state   = new("state", this);
             traffic = new();
         endfunction
         function void build_phase(uvm_phase phase);
@@ -99,13 +109,20 @@ package fifo_uvm_pkg;
             if (!uvm_config_db#(virtual fifo_if)::get(this, "", "vif", vif)) `uvm_fatal("NOVIF", "no interface")
         endfunction
         task run_phase(uvm_phase phase);
+            fifo_state now;
             forever begin
                 @(vif.watch);
                 if (vif.watch.rst !== 1'b0) continue;
                 level = vif.watch.count;
                 traffic.sample();
-                if (vif.watch.in_valid  && vif.watch.in_ready)  written.write(vif.watch.in_data);
+                // First what was true before this clock edge, then what the edge changes. A word
+                // cannot come out in the cycle in which it goes in, so "taken" is before "written".
+                now.in_ready  = vif.watch.in_ready;
+                now.out_valid = vif.watch.out_valid;
+                now.count     = vif.watch.count;
+                state.write(now);
                 if (vif.watch.out_valid && vif.watch.out_ready) taken.write(vif.watch.out_data);
+                if (vif.watch.in_valid  && vif.watch.in_ready)  written.write(vif.watch.in_data);
             end
         endtask
         function void report_phase(uvm_phase phase);
@@ -114,19 +131,30 @@ package fifo_uvm_pkg;
         endfunction
     endclass
 
-    // ---- The scoreboard knows what should come out. ----
+    // ---- The scoreboard knows what should come out, and how full the FIFO must be. ----
     `uvm_analysis_imp_decl(_written)
     `uvm_analysis_imp_decl(_taken)
+    `uvm_analysis_imp_decl(_state)
     class fifo_scoreboard extends uvm_scoreboard;
         `uvm_component_utils(fifo_scoreboard)
         uvm_analysis_imp_written #(bit [7:0], fifo_scoreboard) written;
         uvm_analysis_imp_taken   #(bit [7:0], fifo_scoreboard) taken;
+        uvm_analysis_imp_state   #(fifo_state, fifo_scoreboard) state;
         bit [7:0] expected [$];
         int       checked;
         function new(string name, uvm_component parent);
             super.new(name, parent);
             written = new("written", this);
             taken   = new("taken", this);
+            state   = new("state", this);
+        endfunction
+        function void write_state(fifo_state now);
+            fifo_state want;
+            want.in_ready  = (expected.size() < DEPTH);
+            want.out_valid = (expected.size() > 0);
+            want.count     = 5'(expected.size());
+            if (now !== want) `uvm_error("STATE", $sformatf("in_ready %b, out_valid %b, count %0d with %0d words inside",
+                now.in_ready, now.out_valid, now.count, expected.size()))
         endfunction
         function void write_written(bit [7:0] data);
             expected.push_back(data);
@@ -144,6 +172,7 @@ package fifo_uvm_pkg;
         function void report_phase(uvm_phase phase);
             `uvm_info("SCORE", $sformatf("%0d words checked, %0d still inside", checked, expected.size()), UVM_LOW)
             if (checked < 500) `uvm_error("SCORE", "too few words to prove anything")
+            if (expected.size() != 0) `uvm_error("SCORE", "some words never came out")
         endfunction
     endclass
 
@@ -179,6 +208,7 @@ package fifo_uvm_pkg;
         function void connect_phase(uvm_phase phase);
             agent.monitor.written.connect(scoreboard.written);
             agent.monitor.taken.connect(scoreboard.taken);
+            agent.monitor.state.connect(scoreboard.state);
         endfunction
     endclass
 
@@ -192,7 +222,9 @@ package fifo_uvm_pkg;
             env = fifo_env::type_id::create("env", this);
         endfunction
         task run_phase(uvm_phase phase);
-            int mix [5][2] = '{'{50, 50}, '{90, 20}, '{20, 90}, '{100, 100}, '{70, 60}};
+            // How often to write and to read, in per cent. The last one only reads, so the FIFO
+            // must be empty at the end.
+            int mix [6][2] = '{'{50, 50}, '{90, 20}, '{20, 90}, '{100, 100}, '{70, 60}, '{0, 100}};
             phase.raise_objection(this);
             foreach (mix[i]) begin
                 fifo_sequence s = fifo_sequence::type_id::create("s");

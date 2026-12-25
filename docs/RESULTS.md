@@ -134,8 +134,8 @@ Designs marked **failed** are the ones a lesson uses to show a mistake.
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `capture_board` | 119 | 101 | 0.5 | 0 | +4.58 ns | 185 MHz | passed |
-| `capture_board_ila` | 1145 | 1852 | 1 | 0 | +3.74 ns | 160 MHz | passed |
+| `capture_board` | 120 | 101 | 0.5 | 0 | +4.87 ns | 195 MHz | passed |
+| `capture_board_ila` | 1305 | 2076 | 1 | 0 | +3.45 ns | 153 MHz | passed |
 
 ### [19-tcl-and-version-control](../3-vivado-in-depth/19-tcl-and-version-control)
 
@@ -155,7 +155,7 @@ Designs marked **failed** are the ones a lesson uses to show a mistake.
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `axi_panel` | 83 | 163 | 0 | 0 | +5.18 ns | 207 MHz | passed |
+| `axi_panel` | 64 | 163 | 0 | 0 | +5.71 ns | 233 MHz | passed |
 
 ### [22-axi4-stream](../4-systems/22-axi4-stream)
 
@@ -167,7 +167,7 @@ Designs marked **failed** are the ones a lesson uses to show a mistake.
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `soc_board` | 2037 | 1912 | 8 | 0 | +0.68 ns | 107 MHz | passed |
+| `soc_board` | 2013 | 1912 | 8 | 0 | +1.36 ns | 116 MHz | passed |
 
 ### [25-dynamic-function-exchange](../4-systems/25-dynamic-function-exchange)
 
@@ -191,14 +191,14 @@ Designs marked **failed** are the ones a lesson uses to show a mistake.
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `transceiver_board` | 585 | 1007 | 0 | 0 | +4.39 ns | 277 MHz | passed |
+| `transceiver_board` | 584 | 1008 | 0 | 0 | +4.62 ns | 296 MHz | passed |
 | `slow_link` | 66 | 62 | 0 | 0 | +1.47 ns | 283 MHz | passed |
 
 ### [29-pci-express](../5-memory-and-links/29-pci-express)
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `pcie_board` | 471 | 885 | 8 | 0 | +0.88 ns | 321 MHz | passed |
+| `pcie_board` | 468 | 900 | 8 | 0 | +0.44 ns | 281 MHz | passed |
 
 ### [30-zynq](../5-memory-and-links/30-zynq)
 
@@ -210,12 +210,12 @@ Designs marked **failed** are the ones a lesson uses to show a mistake.
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `computer` | 961 | 492 | 4 | 0 | +0.32 ns | 103 MHz | passed |
-| `speed_single` | 1112 | 45 | 0 | 0 | -5.16 ns | 66 MHz | **failed** |
-| `speed_pipeline` | 897 | 341 | 4 | 0 | +0.21 ns | 102 MHz | passed |
+| `computer` | 966 | 493 | 4 | 0 | +0.68 ns | 107 MHz | passed |
+| `speed_single` | 1223 | 43 | 0 | 0 | -5.46 ns | 65 MHz | **failed** |
+| `speed_pipeline` | 896 | 342 | 4 | 0 | +0.26 ns | 103 MHz | passed |
 
 ### [b-snake](../6-projects/b-snake)
 
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `game_computer` | 1007 | 547 | 5 | 0 | +0.33 ns | 103 MHz | passed |
+| `game_computer` | 1014 | 548 | 5 | 0 | +0.80 ns | 109 MHz | passed |

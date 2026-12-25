@@ -23,8 +23,8 @@ module uart_echo #(
     wire       is_letter  = (lower_case >= "a") && (lower_case <= "z");
     wire [7:0] swapped    = is_letter ? received ^ 8'h20 : received;
 
-    // One byte of waiting room, in case the transmitter is still busy.
-    // Lesson 10 replaces this with a proper queue.
+    // One byte of waiting room, in case the transmitter is still busy. That is plenty
+    // for typing. The README explains why a very long paste can still lose a byte.
     reg  [7:0] waiting;
     reg        waiting_valid;
     wire       tx_ready;

@@ -59,6 +59,10 @@ Use the file for your OS:
 - Windows: `vivado-mcp-server-windows-amd64-<version>.exe`
 - Linux: `vivado-mcp-server-linux-amd64-<version>` (then `chmod +x`)
 
+Newer files have `-oms-` in the name, such as `vivado-mcp-server-oms-windows-amd64-2026.12.1.exe`, and the
+same goes for the extension. The commands on this page use the older, shorter names: replace them with the
+name of the file you have.
+
 Put the binary in a permanent folder without spaces, for example:
 
 - Windows: `C:\Users\you\amd-mcp\`
@@ -356,7 +360,7 @@ Try the planted bugs yourself before you ask an agent. Finding them is the exerc
 | Agent reports the wrong Vivado version | Set `VIVADO_PATH` explicitly to the 2025.2 launcher. On Windows point to `vivado.bat`, not an unrelated `vivado.exe`, and avoid paths with spaces. Restart the client after changing the environment. |
 | Server will not start on Windows | Use a path without spaces; run `Unblock-File` on the `.exe`; verify with `--version` in PowerShell. |
 | Commands cut off during synthesis/implementation | Increase the client's tool timeout. Codex: `tool_timeout_sec = 7200`; Gemini CLI: `"timeout": 600000`; OpenCode and other clients have their own timeout setting. |
-| License error from Vivado | Vivado ML Standard needs no license. For Enterprise or floating licenses, set `XILINXD_LICENSE_FILE` in the MCP server's `env` and restart the client. |
+| License error from Vivado | Vivado ML Standard 2025.2 needs no license. From 2026.1, even the free BASIC tier needs a license file ([setup](setup.md#if-you-have-20261-or-later)). For Enterprise or floating licenses, set `XILINXD_LICENSE_FILE` in the MCP server's `env` and restart the client. |
 | Remote SSH / dev container problems | The MCP server and Vivado must run on the same machine as the client's MCP process. In a remote VS Code/Cursor window, install the extension and point `vivadoAI.vivadoPath` at the remote Vivado path. |
 | Vivado reports "Project file moved" | Normal when the repository is copied or moved. The `.xpr` files use relative source paths and Vivado updates the project path on save. |
 | AMD tool error or unclear message | Configure `amd-doc-search` and ask the agent to search the exact Vivado message ID, or consult UG973 for installation/licensing issues. |

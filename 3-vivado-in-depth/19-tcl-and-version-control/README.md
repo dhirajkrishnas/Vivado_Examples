@@ -27,7 +27,8 @@ Open any implemented design and try these in the console. The `get_` commands ar
 | Good for | Exploring, learning, looking at things | Repeating the same build, on any computer |
 | The commands | `launch_runs`, `wait_on_run` | `synth_design`, `place_design`, `route_design` |
 
-[`tcl/build.tcl`](tcl/build.tcl) is a complete non-project build in about forty lines. Read it; you know every step by now. Then run it in the Tcl Console:
+[`tcl/build.tcl`](tcl/build.tcl) is a complete non-project build in about sixty lines, and a third of them are comments. Read it; you know every step by now. Then run it in the Tcl Console.
+**Close your project first** (**File** → **Project** → **Close**): commands such as `read_verilog` would add files to it. Both scripts here stop if a project is open.
 
 ```tcl
 cd <the tcl folder of this lesson>
@@ -37,15 +38,22 @@ source build.tcl
 ## The design
 
 [`version_board.v`](rtl/version_board.v) shows the Git commit it was built from on the display. The script asks Git and passes the answer with `-generic`,
-which sets a `parameter` from outside. It also lights an LED if you forgot to commit something first.
+which sets a `parameter` from outside. It also lights an LED if the source files contain changes that you forgot to commit.
 
-**Simulate** it in [`vivado/19-tcl-and-version-control.xpr`](vivado), and **find the bug** with `sim_bug`.
+## Simulate
+
+Open [`vivado/19-tcl-and-version-control.xpr`](vivado). The testbench reads the version back from the display, as a person would.
+
+**Find the bug:** make `sim_bug` active. Which digits are wrong, and where did the others go?
 
 <details><summary>Answer</summary>
 
-The slice takes 12 bits in place of 16, so a digit is lost and a zero appears in front. Verilog fills the missing bits with zeros and does not complain. Look for
-*width mismatch* warnings in the synthesis messages.
+The slice takes 12 bits in place of 16, so a digit is lost and a zero appears in front. Verilog fills the missing bits with zeros and does not complain.
 </details>
+
+## Build
+
+**Generate Bitstream** in the project builds the design with the version set to zeros. Only the script puts the real one in.
 
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
@@ -86,7 +94,7 @@ so they always match the sources that were tested. For your own project, **File*
 
 ## Try it yourself
 
-1. Build with an uncommitted change. Which LED would light up?
+1. Change a comment in `version_board.v`, do not commit it, and run `build.tcl`. Which LED would light up?
 2. Write a script that builds lesson 16 with every strategy that `list_property_value strategy [get_runs impl_1]` prints, and shows a table.
 3. Make `build.tcl` stop if `report_methodology` finds a critical warning. [`checks.tcl`](../../scripts/checks.tcl) shows how.
 

@@ -2,7 +2,7 @@
 //
 // A button's contacts bounce for a few milliseconds, so the raw input flickers.
 // The output only follows once the input has disagreed with it for
-// STABLE_CYCLES cycles in a row. Lesson 04 builds this step by step.
+// STABLE_CYCLES cycles in a row. Lesson 04 explains why.
 module debouncer #(
     parameter STABLE_CYCLES = 1_000_000   // 10 ms at 100 MHz. Must be at least 2.
 ) (

@@ -62,6 +62,15 @@ Work through them in this order.
 **Latency** is how long one answer takes. **Throughput** is how many answers you get per second. The pipeline makes latency slightly longer
 in cycles, and lets the throughput be what the task needs. In an FPGA the extra flip-flops are often free: every LUT has two beside it.
 
+### The other failure: hold
+
+Everything above is about **setup**: the signal comes too *late* for the next clock edge. The report has a second number, the **hold slack** (WHS).
+It is negative when a signal comes too *early*: the new value runs through and replaces the old one before the next register has caught it.
+
+Both registers do this at the *same* clock edge, so the clock period is not part of the sum. A slower clock cures a setup failure, but **never** a hold failure.
+A chip with a hold failure may not work at any speed. Normally Vivado repairs hold by itself, by making short wires longer. If it cannot, look for
+a clock made with logic, two clocks that are not really in step, or a wrong constraint.
+
 ### The checklist
 
 1. Are the constraints right? A wrong one makes you fix a problem that does not exist, or hides one that does.

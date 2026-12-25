@@ -78,7 +78,7 @@
 # set_property -dict {PACKAGE_PIN P19  IOSTANDARD LVCMOS33} [get_ports {Hsync}]
 # set_property -dict {PACKAGE_PIN R19  IOSTANDARD LVCMOS33} [get_ports {Vsync}]
 
-## USB serial port, named from the computer's side
+## USB serial port, named from the FPGA's side: RsRx comes in, RsTx goes out
 # set_property -dict {PACKAGE_PIN B18  IOSTANDARD LVCMOS33} [get_ports {RsRx}]
 # set_property -dict {PACKAGE_PIN A18  IOSTANDARD LVCMOS33} [get_ports {RsTx}]
 

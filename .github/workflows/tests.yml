@@ -1,5 +1,6 @@
 # Runs the testbenches and the lint with free tools on every push.
-# Vivado is not available here, so this does not check that the designs build.
+# Vivado is not available here, so this does not check that the designs build, and it
+# skips the tests that only Vivado can run. The log names them.
 name: Tests
 on:
   push:
@@ -19,7 +20,7 @@ jobs:
           tar xzf tools.tgz -C "$HOME" && rm tools.tgz
           echo "$HOME/oss-cad-suite/bin" >> "$GITHUB_PATH"
           sudo apt-get update -q && sudo apt-get install -y -q tcl
-      - name: Run every testbench and every planted bug
+      - name: Run the testbenches and planted bugs that Icarus Verilog can run
         run: SIM=icarus JOBS=4 bash scripts/run.sh test
       - name: Lint
         run: bash scripts/run.sh lint

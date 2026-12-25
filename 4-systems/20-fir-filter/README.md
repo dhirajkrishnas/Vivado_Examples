@@ -16,13 +16,16 @@ result = c0 × newest + c1 × the one before + ... + c31 × 31 samples ago
 [`make_coefficients.py`](make_coefficients.py) works them out: keep everything below 6 kHz, at 48,000 samples a second. Hardware prefers whole numbers, so 32768 stands
 for 1.0. This is called **fixed point**. At the end, the sum is divided by 32768 again: rounded, and stopped at the largest value instead of wrapping round.
 
+Samples and coefficients are **signed** numbers ([lesson 02](../../1-foundations/02-calculator-alu)). A signed 16 × 16 bit product has 32 bits, and adding 32 of them can need 5 bits more. The filters use 40, so
+nothing overflows on the way. Every number in such an expression must be `signed`: with a single unsigned one in it, Verilog calculates the whole expression without signs, and a small negative sample becomes a huge positive one.
+
 The chip has 90 **DSP48** blocks. Each contains a multiplier, an adder and registers, and has a fast private wire to its neighbour.
 
 ## Three shapes
 
 | File | Shape | Multipliers | Samples per second at 100 MHz |
 |---|---|---:|---:|
-| [`fir_direct.sv`](rtl/fir_direct.sv) | The formula as it stands: 32 products, one huge addition | 32 | 100 million |
+| [`fir_direct.sv`](rtl/fir_direct.sv) | The formula as it stands: 32 products, one huge addition | 32 | 100 million, but see [Build](#build): it cannot run that fast |
 | [`fir_systolic.sv`](rtl/fir_systolic.sv) | A chain of equal cells that pass the sum along | 32 | 100 million |
 | [`fir_serial.sv`](rtl/fir_serial.sv) | One multiplier that does all the work in turn | 1 | about 2.7 million |
 
@@ -31,7 +34,8 @@ The systolic one is clever: samples move at half the speed of the sums, so each 
 ## Simulate
 
 Open [`vivado/20-fir-filter.xpr`](vivado). All three must give exactly the numbers of the formula: for tones, for noise, and for the loudest sound possible. In the waveform
-window, right-click `result` → **Waveform Style** → **Analog**, and you can *see* the filter work: the 12 kHz tone goes in and hardly anything comes out.
+window you can *see* the filter work. `sample` and `result` hold one entry for each of the three designs. Open both with the arrow, select `[1]` in each (the systolic filter), and right-click: **Radix** → **Signed Decimal**, then
+**Waveform Style** → **Analog**. The 12 kHz tone goes in and hardly anything comes out.
 
 **Find the bug:** make `sim_bug` active. The result is not silly, only wrong.
 
@@ -62,7 +66,7 @@ The right shape depends on the job. For sound, the serial one is more than fast 
 ## Try it yourself
 
 1. The coefficients are symmetric: the first equals the last. A DSP48 can add two samples *before* it multiplies. Use that to halve the number of multipliers.
-2. Make a high-pass filter. Only the Python script has to change.
+2. Make a high-pass filter: change the sign of every second coefficient in the Python script. Now only tones above 18 kHz come through. The testbench complains, because it still expects to hear 1 kHz. Send it a tone of 22 kHz in its place.
 3. Look up the *DSP48E1* in the **Language Templates** and find `AREG`, `MREG` and `PREG` in your implemented design. Which of your registers went where?
 
 **Next:** [21 · AXI4-Lite peripheral](../21-axi4-lite-peripheral)

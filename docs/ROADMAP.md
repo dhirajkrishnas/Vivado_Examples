@@ -1,8 +1,9 @@
 # Roadmap
 
 Goal: one repository that takes a beginner from a first LED to systems that professionals
-build, using only Vivado 2025.2 Standard, which is free. Every claim is backed by a test or
-a report that you can produce again yourself.
+build, using Vivado 2025.2 Standard, which is free. Only lesson 24 needs one more tool, Vitis,
+which is free as well. Every claim is backed by a test or a report that you can produce again
+yourself.
 
 ## How a lesson works
 
@@ -12,14 +13,19 @@ Open the `.xpr` file in the lesson's `vivado/` folder. Everything happens in the
 |---|---|
 | `sim_1` | Testbenches that check themselves and print PASS or FAIL |
 | `sim_bug` | The same tests with a planted bug swapped in, for you to find |
-| `impl_1` | The design for the board, with automatic checks after routing |
+| `impl_1` | The design, with automatic checks after routing |
 | Extra design runs | Other versions of the design, to compare size and speed |
+
+Most designs are complete designs for a board. In lessons 10, 14 to 17 and 20 to 22 they are parts
+without pins, built to measure them, so there is no bitstream. Project C only tests. Lesson 24
+has no project: its page lists the commands.
 
 ## Curriculum
 
 "Tested" means the testbenches pass, the planted bug is caught and, where there is a board
-design, it has been built and has passed the checks. No lesson has been tried on a real
-board yet.
+design, it has been built and has passed the checks. Lesson 24 has no planted bug; there,
+the C++ test passes before and after the translation to hardware. No lesson has been tried on
+a real board yet.
 
 ### Level 1: Foundations
 
@@ -64,7 +70,7 @@ board yet.
 | 21 | AXI4-Lite peripheral | Register maps, packaging IP | Tested |
 | 22 | AXI4-Stream | Streaming, AXI Verification IP | Tested |
 | 23 | MicroBlaze V | Block designs, software on a soft processor | Tested |
-| 24 | HLS | From C++ to hardware | Tested |
+| 24 | HLS | From C++ to hardware (needs Vitis) | Tested |
 | 25 | Dynamic Function eXchange | Replacing part of a running design | Tested |
 
 ### Level 5: Memory and links
@@ -80,8 +86,8 @@ that the same free Vivado supports. They are simulated and built, not run on a b
 | 29 | PCI Express | LiteFury | Tested |
 | 30 | Zynq: ARM processor and FPGA together | PYNQ-Z2, `xc7z020clg400-1` | Tested |
 
-Versal and UltraScale+ are described in the docs only. They need far more memory than the
-computer this repository is tested on.
+There are no lessons for Versal and UltraScale+. Building for them needs far more memory than
+the computer this repository is tested on has.
 
 ### Projects
 
@@ -94,9 +100,17 @@ computer this repository is tested on.
 ## Editions
 
 Built and tested with Vivado 2025.2 Standard, which needs no licence. From 2026.1 the free
-tier is called BASIC and needs a free yearly licence. According to AMD's UG973 it leaves out
-some features used here: coverage reports (part of lesson 10), some debug flows (part of
-lesson 18) and Dynamic Function eXchange (lesson 25). Those lessons say so.
+tier is called BASIC and needs a free yearly licence. According to AMD's
+[UG973](https://docs.amd.com/r/2026.1-English/ug973-vivado-release-notes-install-license/Feature-Availability-by-Subscription-Tier),
+these limits matter here:
+
+| Lesson | What BASIC does not have |
+|---|---|
+| 10 | The coverage report |
+| 18 | *Set Up Debug*, which adds an ILA to a finished netlist. An ILA from the IP Catalog is allowed, with up to 5 probes |
+| 25 | Dynamic Function eXchange |
+| 28 | The IBERT block. The page only mentions it; the lesson does not use it |
+| All | The simulator stops at 50,000 instances. We have not checked whether a simulation here is larger than that |
 
 ## Rules for every design
 
@@ -105,5 +119,5 @@ lesson 18) and Dynamic Function eXchange (lesson 25). Those lessons say so.
 - Every timing exception has a comment that justifies it.
 - A testbench works out the right answer a different way from the design.
 - A planted bug must make the tests fail; a compile error does not count.
-- Verilog in Levels 1 and 2; SystemVerilog from lesson 10, where it earns its place.
+- Verilog in Levels 1 and 2, except lesson 10. From there on, SystemVerilog where it earns its place.
 - No college material: no lab text, specifications, figures or templates.

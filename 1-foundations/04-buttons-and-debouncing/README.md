@@ -36,6 +36,8 @@ flowchart LR
 [`press_counter.v`](rtl/press_counter.v) counts the same button twice: properly on
 `led[7:0]`, and without debouncing on `led[15:8]`. One press, and the raw count is already at 4.
 
+On the board, `btnU` counts up, `btnD` counts the proper number down, and `btnC` sets both to 0.
+
 ## Simulate
 
 Open [`vivado/04-buttons-and-debouncing.xpr`](vivado). A simulated button is perfect, so
@@ -46,8 +48,8 @@ short glitches never get through, that a press gives exactly one pulse, and that
 
 <details><summary>Answer</summary>
 
-The counter is not cleared when the input goes back. Ten short glitches then add up to one long
-"press". A test with a single glitch would have passed.
+The counter is not cleared when the input goes back. Short glitches then add up until they count as a
+long "press". A test with a single glitch would have passed.
 </details>
 
 ## Build
@@ -66,6 +68,6 @@ timing to meet at these pins. An exception like this always needs a reason, writ
 
 1. Add an output that pulses when the button is *released*.
 2. Make the count go up repeatedly while the button is held, like a keyboard.
-3. Set `STABLE_CYCLES` to 2 in the test. Which check fails first?
+3. Set `STABLE` to 2 in `debouncer_tb.v`. Which check fails first?
 
 **Next:** [05 · Stopwatch](../05-stopwatch-display)

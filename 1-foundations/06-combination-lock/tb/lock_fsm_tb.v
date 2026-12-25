@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 // Part 1 tries all 81 four-press codes: exactly one may open the lock.
-// Part 2 checks the alarm. Part 3 checks that a mistake does not linger.
+// Part 2 checks the alarm. Part 3 checks that a mistake does not linger, and that
+// only wrong codes in a row count.
 module lock_fsm_tb;
     reg clk = 0, rst = 1, tick = 0, up = 0, left = 0, right = 0, down = 0;
     wire open, alarm;
@@ -60,6 +61,7 @@ module lock_fsm_tb;
         enter(L, L, L, L);
         enter(U, U, L, R);                    expect_state(1, 0, "right code after a wrong one");
         down = 1; @(negedge clk); down = 0;   expect_state(0, 0, "locking again");
+        enter(L, L, L, L); enter(R, R, R, R); expect_state(0, 0, "three wrong codes, not in a row");
 
         if (errors == 0) $display("PASS: lock_fsm_tb (81 codes, 1 opens)");
         else             $display("FAIL: lock_fsm_tb (%0d errors)", errors);

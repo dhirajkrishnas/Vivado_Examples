@@ -76,10 +76,13 @@ It needs 10 to 15 minutes and simulates about a third of a millisecond. The firs
 |---|---:|
 | Write, in order | 1086 MB/s |
 | Read, in order | 1198 MB/s |
-| Read, jumping to another row each time | 178 MB/s |
+| Read, jumping to another row of the same bank | 178 MB/s |
 <!-- speed:end -->
 
-The last number is the most useful one in the whole lesson. The box says "1,300 MB/s", but that only holds if you read in order. **Arrange your data so that the things you need together lie next to each other.**
+The last number is the most useful one in the whole lesson. It is also the worst case. The chip has eight **banks**, and each bank can keep one row open. In this short test, all jumps stay inside one bank, so the controller must
+close a row and open another one every time. In the full test on a board, every jump goes to another bank as well. The controller can then open the next row while the last one is still busy, so the number there should be better.
+
+The box says "1,300 MB/s", but that only holds if you read in order. **Arrange your data so that the things you need together lie next to each other.**
 
 ## Build
 
@@ -91,19 +94,22 @@ The last number is the most useful one in the whole lesson. The box says "1,300 
 
 Look at the utilisation report. The controller is by far the largest part of the design.
 
-**On a board:** `led[0]` means that the memory is calibrated, `led[2]` that all 256 MB are correct, and `led[3]` that something is wrong. A terminal with 115200 baud shows the clock cycles as hexadecimal
+**On a board** (nobody has tried this yet): `led[0]` means that the memory is calibrated, `led[2]` that all 256 MB are correct, and `led[3]` that something is wrong. A terminal with 115200 baud shows the clock cycles as hexadecimal
 numbers. One cycle takes 12.3 ns.
 
 ## Do it yourself: create the controller
 
 1. **IP Catalog** → *Memory Interface Generator (MIG 7 Series)*. Page by page you choose the memory chip, the clock and the pins.
-2. Use *Verify Pin Changes and Update Design* and give it `ip/ddr3.prj`, which saves typing all the pins.
+   To look around first, double-click `ddr3` in the project of this lesson. All pages are filled in. Leave with *Cancel*.
+2. *Verify Pin Changes and Update Design* saves typing all the pins. It wants two files: the settings, `ip/ddr3.prj`, and the pins as constraints, `ip/ddr3/ddr3/user_design/constraints/ddr3.xdc`. Vivado writes the second one when it creates
+   the controller for this lesson, so open the project of the lesson first.
 3. The pins are not free to choose: DDR3 only works on certain groups of pins. Decide this *before* the circuit board is made.
 
 ## Try it yourself
 
 1. Refresh costs time. Calculate how much from the numbers in `ddr3.prj` (`trefi` and `trfc`).
-2. Change `UserMemoryAddressMap` to `ROW_BANK_COLUMN`. Which speed should change, and why? Test it in the full simulation.
+2. Double-click `ddr3` in the project, go to the page with the memory options and change the address mapping from *bank, row, column* to *row, bank, column*. Generate, and run the full simulation again. Which speed should change, and why?
+   (`ddr3.prj` is only the recipe. A change in that file does not reach the controller that is already there.) `git restore .` in the lesson folder brings the old one back.
 3. Store a picture in the memory and show it on a screen. You need two crossings between clocks (lesson 15), because the screen has its own.
 
 **Next:** [27 · Ethernet](../27-ethernet)

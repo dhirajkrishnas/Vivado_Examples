@@ -64,10 +64,23 @@ In [`two_clocks.xdc`](constraints/two_clocks.xdc), `set_max_delay -datapath_only
 must still arrive within one period of each other. Many designs use `set_clock_groups -asynchronous` instead. It is shorter, but then
 nothing limits how far apart the bits arrive.
 
+### Reading the reports
+
+`crossing_fifo` passes, but its CDC report is not empty. Always find out why a warning is harmless before you ignore it:
+
+- **CDC-6**, twice: several bits go through synchronisers side by side. These are the two pointers. Vivado cannot know that they count in Gray code, where only
+  one bit changes at a time, so it asks you to check.
+- **CDC-26**, eight times, once per data bit: the memory could be written and read at the same address at the same moment. That can only happen while the FIFO is empty.
+  Then `out_valid` is 0, so nobody uses the value. A word is announced only after its pointer has crossed, and by then it has been written.
+
+**Reports** → **Timing** → **Report Clock Interaction** gives the overview: a table with every clock against every other. Look at it first in any design with more than one clock.
+Here both directions should say *Max Delay Datapath Only*. *Timed (unsafe)* means that Vivado checks a crossing as if the clocks were in step, though it has no reason
+to believe it. Then a constraint is missing.
+
 ## Try it yourself
 
 1. Remove `ASYNC_REG` from `pointer_sync.sv`. What does Report CDC say now?
-2. Remove the `set_max_delay` lines. Which slack do you get, and why is it so bad?
+2. Remove the `set_max_delay` lines. Which slack do you get, and why is it so bad? What does Report Clock Interaction say now?
 3. Vivado comes with tested crossings, the **XPM** macros. Replace `async_fifo` with `xpm_fifo_async` (*Language Templates*) and compare the size.
 
 **Next:** [16 · Strategies and floorplanning](../16-strategies-and-floorplanning)

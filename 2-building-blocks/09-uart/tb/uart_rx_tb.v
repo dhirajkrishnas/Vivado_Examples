@@ -42,9 +42,10 @@ module uart_rx_tb;
                 end
             end
         end
-        got = 0;
+        got = 0; bad_frames = 0;
         line = 0; #200; line = 1; #12000;      // a glitch is not a start bit
         if (got != 0 || bad_frames != 0) begin $display("  a glitch was taken for a byte"); errors = errors + 1; end
+        got = 0; bad_frames = 0;
         send(8'h55, 0); #2000;                 // a byte without a stop bit
         if (got != 0 || bad_frames != 1) begin $display("  the missing stop bit was not reported"); errors = errors + 1; end
         if (errors == 0) $display("PASS: uart_rx_tb (192 bytes at three speeds)");

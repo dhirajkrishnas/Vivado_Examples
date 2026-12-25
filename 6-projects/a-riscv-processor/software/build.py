@@ -4,6 +4,8 @@
 
 Vivado's installer brings the compiler. Without an argument, this looks for it in
 C:/AMDDesignTools, C:/Xilinx, /opt/Xilinx and /tools/Xilinx.
+
+Project B uses this script too, with the start.S, link.ld and library.c next to it.
 """
 import pathlib
 import struct
@@ -21,14 +23,14 @@ def find_compiler():
     sys.exit("No compiler found. Give its path: python build.py <riscv64-unknown-elf-gcc>")
 
 
-def main():
-    gcc = sys.argv[1] if len(sys.argv) > 1 else find_compiler()
-    out = HERE / "output"
+def compile_program(gcc, folder):
+    out = folder / "output"
     out.mkdir(exist_ok=True)
     elf = out / "program.elf"
+    sources = [HERE / "start.S", *sorted({*folder.glob("*.c"), HERE / "library.c"})]
     subprocess.run([gcc, "-march=rv32i", "-mabi=ilp32", "-O2", "-ffreestanding", "-nostdlib", "-nostartfiles", "-static",
                     "-Wall", "-Wextra", "-ffunction-sections", "-Wl,--gc-sections,--build-id=none,-n,--no-warn-rwx-segments",
-                    "-T", HERE / "link.ld", HERE / "start.S", *sorted(HERE.glob("*.c")), "-lgcc", "-o", elf], check=True)
+                    "-T", HERE / "link.ld", *sources, "-lgcc", "-o", elf], check=True)
     tool = lambda name: gcc.replace("elf-gcc", "elf-" + name)
     subprocess.run([tool("objcopy"), "-O", "binary", elf, out / "program.bin"], check=True)
     listing = subprocess.run([tool("objdump"), "-d", elf], check=True, capture_output=True, text=True).stdout
@@ -36,8 +38,19 @@ def main():
     data = (out / "program.bin").read_bytes()
     data += b"\0" * (-len(data) % 4)
     words = struct.unpack(f"<{len(data) // 4}I", data)
-    (HERE / "program.mem").write_text("\n".join(f"{w:08x}" for w in words) + "\n", newline="\n")
+    (folder / "program.mem").write_text("\n".join(f"{w:08x}" for w in words) + "\n", newline="\n")
     print(f"program.mem: {len(data)} bytes. output/program.lst shows the instructions.")
 
 
-main()
+def build(folder):
+    gcc = sys.argv[1] if len(sys.argv) > 1 else find_compiler()
+    try:
+        compile_program(gcc, folder)
+    except subprocess.CalledProcessError:
+        sys.exit("The program was not built, so program.mem is still the old one. The reason is above.")
+    except OSError as error:
+        sys.exit(f"Could not run the compiler {gcc}: {error}")
+
+
+if __name__ == "__main__":
+    build(HERE)

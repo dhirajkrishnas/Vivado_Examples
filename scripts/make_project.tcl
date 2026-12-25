@@ -7,6 +7,8 @@
 #   <variant> / synth_<variant>    one source set and one pair of runs per variant,
 #                                  so Design Runs shows them side by side
 proc add_to {fileset files} {
+    # add_files -quiet says nothing about a missing file.
+    foreach f $files { if {![file exists $f]} { error "there is no file $f" } }
     if {[llength $files]} { add_files -quiet -fileset $fileset -norecurse $files }
 }
 
@@ -125,6 +127,8 @@ proc make_project {L folder} {
         if {[dict get $v impl] ne ""} { set_property strategy [dict get $v impl] [get_runs $impl] }
         set_up_runs $synth $impl $ooc
     }
+    # A lesson that only tests something has no runs to set up, but this is on by default.
+    if {![llength $tops]} { set_property AUTO_INCREMENTAL_CHECKPOINT 0 [get_runs synth_1] }
 
     set first [lindex [dict get $L tests] 0]
     if {$first ne ""} {

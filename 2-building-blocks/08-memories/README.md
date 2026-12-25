@@ -32,7 +32,8 @@ Three versions of 512 words of 16 bits:
 
 The board design, [`scrolling_message.v`](rtl/scrolling_message.v), uses two **ROMs**, memories that
 are only read. `$readmemh` fills them from [`message.mem`](data/message.mem) and
-[`font.mem`](data/font.mem) during synthesis, so you can change the text without touching the code.
+[`font.mem`](data/font.mem) during synthesis, so you can change the text without touching the code. The test
+[`scrolling_message_tb`](tb/scrolling_message_tb.v) reads the same two files and checks what the display shows.
 
 ## Simulate
 
@@ -50,6 +51,8 @@ a clash returns the new word instead of the old one. Only clashes go wrong.
 
 ## Compare
 
+The **Design Runs** tab has a run for each of the three memories, as in [lesson 01](../../1-foundations/01-adders).
+
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -62,9 +65,13 @@ a clash returns the new word instead of the old one. Only clashes go wrong.
 One reset line costs you the whole memory block. If you really must clear a memory, write
 zeros to one address after another.
 
+Both ROMs of `scrolling_message` have a clocked read, so block RAM would fit. The table says 0: they are so small that Vivado
+builds them from ordinary LUTs and does not spend a whole block on them.
+
 ## Try it yourself
 
-1. Put your own message in `message.mem`. It must have exactly 32 characters.
+1. Put your own message in `message.mem`. It must have exactly 32 characters, written as
+   ASCII codes, one per line.
 2. Make `ram_block` 2048 words deep. How many block RAMs does it need now? And `ram_lut`?
 3. Add `(* ram_style = "block" *)` to the memory in `ram_lut.v` and read what synthesis says about it.
 

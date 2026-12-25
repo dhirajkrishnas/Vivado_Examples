@@ -19,13 +19,12 @@ proc write_project {dir} {
     foreach extra [glob -nocomplain -directory $folder *] {
         if {[file extension $extra] ne ".xpr"} { file delete -force $extra }
     }
-    set leaks [regexp -all [file dirname $ROOT] $text]
-    puts "@@ [dict get $L id] $name.xpr[expr {$leaks ? "   WARNING: $leaks absolute paths" : ""}]"
+    set leak [expr {[string first [file dirname $ROOT] $text] >= 0}]
+    puts "@@ [dict get $L id] $name.xpr[expr {$leak ? "   WARNING: contains absolute paths" : ""}]"
 }
 
 set failed 0
-foreach dir [lesson_dirs] {
-    if {[llength $argv] && [lesson_id $dir] ni $argv} continue
+foreach dir [chosen_lessons $argv] {
     if {[catch {write_project $dir} message]} {
         puts "@@ FAILED [file tail $dir]: $message"
         incr failed

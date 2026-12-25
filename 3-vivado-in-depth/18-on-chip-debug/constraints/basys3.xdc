@@ -6,7 +6,7 @@ create_clock -name clk -period 10.000 [get_ports clk]
 set_property -dict {PACKAGE_PIN U18  IOSTANDARD LVCMOS33} [get_ports {btnC}]
 set_property -dict {PACKAGE_PIN W19  IOSTANDARD LVCMOS33} [get_ports {btnL}]
 
-## USB serial port, named from the computer's side
+## USB serial port, named from the FPGA's side: RsTx goes out
 set_property -dict {PACKAGE_PIN A18  IOSTANDARD LVCMOS33} [get_ports {RsTx}]
 
 ## LEDs, right to left

@@ -27,7 +27,10 @@ module vga_board_tb;
                     screen[py * 640 + px] = {r, g, b};
                     #40;
                 end
-                if ({r, g, b} !== 12'h000) errors = errors + 1;     // dark again after the last pixel
+                if ({r, g, b} !== 12'h000) begin                    // dark again after the last pixel
+                    if (errors < 5) $display("  picture %0d, line %0d: not dark after the last pixel", picture, py);
+                    errors = errors + 1;
+                end
             end
         end
     endtask
@@ -55,7 +58,10 @@ module vga_board_tb;
                          expect_pixel(639, 479, 12'h00F); end
                 1: begin expect_pixel(0, 0, 12'h024); expect_pixel(32, 31, 12'hFFF); expect_pixel(32, 32, 12'h024); end
                 2: begin expect_pixel(0, 0, 12'h00F); expect_pixel(32, 64, 12'h12E); end
-                default: ;
+                // Rings, worked out by hand: the distance from (320,240), squared, divided by 512,
+                // minus twice the number of frames so far, which is 4. The colour comes from that.
+                3: begin expect_pixel(320, 240, 12'hF30); expect_pixel(384, 240, 12'h00F); expect_pixel(320, 304, 12'h00F);
+                         expect_pixel(256, 240, 12'h00F); expect_pixel(0, 0, 12'h30C); end
             endcase
         end
         if (errors == 0) $display("PASS: vga_board_tb (4 pictures saved)");

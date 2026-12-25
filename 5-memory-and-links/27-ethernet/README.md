@@ -2,7 +2,7 @@
 
 ```text
 > ping 192.168.1.50
-Reply from 192.168.1.50: bytes=32 time<1ms TTL=64
+Reply from 192.168.1.50: bytes=32 time<1ms TTL=128
 ```
 
 No processor and no software: here the hardware itself answers. You will take a network frame apart byte by byte and see that there is no magic in it.
@@ -45,7 +45,7 @@ Before the first ping, the computer only knows the IP address. So it asks everyb
 | [`ethernet_core.sv`](rtl/ethernet_core.sv) | Puts them together, with a FIFO between the two clocks |
 
 The nicest part is in `ping_answerer`. An answer is the question with sender and receiver swapped and one byte changed. So it does not build a new frame. It reads the old one back and takes a few bytes from
-another place.
+another place. Even the TTL is the one that your computer sent: 128 from Windows, 64 from Linux.
 
 ## Simulate
 
@@ -72,7 +72,10 @@ one ping in 32, because it depends on the contents. This is why the testbench se
 
 Compare the constraints with lesson 12. The numbers for `set_input_delay` come from the data sheet of the PHY chip.
 
-**On a board:** connect the Arty to your computer with a cable. Give that network port the fixed address `192.168.1.1` with the mask `255.255.255.0`. Then type `ping 192.168.1.50`.
+One pin, `eth_col`, is there although the design never looks at it. During its reset, the PHY reads some of its pins to learn how it should work, and this one is part of its address on the board. It must be 1. Vivado gives every *unused* pin
+a weak pull towards 0, and that could win. So the pin is used after all, with a weak pull towards 1. *A pin that you do not use is still connected to something.*
+
+**On a board** (nobody has tried this yet): connect the Arty to your computer with a cable. Give that network port the fixed address `192.168.1.1` with the mask `255.255.255.0`. Then type `ping 192.168.1.50`.
 The LEDs count the answers. Do this on a cable of its own, not in a network where somebody may already have that address.
 
 ## Where to go from here

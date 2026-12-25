@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 // Presses a bouncing button and reads the recording from the serial line, as a
-// terminal program would. All times are shortened: a sample takes 80 ns.
+// terminal program would. All times are shortened: a sample takes 80 ns. The button then
+// stays down, which must not send another line. A second press must.
 module capture_board_tb;
     localparam int BIT = 4;
 
@@ -9,6 +10,12 @@ module capture_board_tb;
     byte line [1100];
     int length = 0, errors = 0, changes = 0, first_clean = -1, repeats = 0;
     logic [7:0] received;
+    logic quiet = 0;                                 // no line may start now
+    always @(negedge RsTx) if (quiet) begin
+        $display("  a line was sent without a new press");
+        errors++;
+        quiet = 0;
+    end
 
     capture_board #(.STABLE_CYCLES(2000), .SAMPLE_CYCLES(8), .CLKS_PER_BIT(BIT)) dut (.*);
     always #5 clk = ~clk;
@@ -53,6 +60,17 @@ module capture_board_tb;
         end
         $display("");
         $display("  recorded: %0d bounces, debounced after %0d samples", (changes - 1) / 2, first_clean - 64);
+
+        #1000 quiet = 1;                             // the line is finished, the button still down
+        #200_000;                                    // more than two recordings long
+        repeat (3) begin btnL = 0; #700 btnL = 1; #300; end
+        btnL = 0;                                    // letting go bounces as well
+        #200_000 quiet = 0;
+        btnL = 1;
+        fork : second_press
+            begin @(negedge RsTx); disable second_press; end
+            begin #200_000 expect_true(0, "the second press sent nothing"); disable second_press; end
+        join
         if (errors == 0) $display("PASS: capture_board_tb");
         else             $display("FAIL: capture_board_tb (%0d errors)", errors);
         $finish;

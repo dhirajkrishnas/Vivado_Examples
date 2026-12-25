@@ -34,9 +34,8 @@
 
 set ROOT [file normalize [file join [file dirname [info script]] ..]]
 set BUILD [file join $ROOT build]
-set VIVADO [expr {[info exists env(VIVADO_DIR)] ? [file normalize $env(VIVADO_DIR)] : ""}]
+set VIVADO [expr {[info exists env(VIVADO_DIR)] && $env(VIVADO_DIR) ne "" ? [file normalize $env(VIVADO_DIR)] : ""}]
 set WINDOWS [expr {$tcl_platform(platform) eq "windows"}]
-if {$env(VIVADO_DIR) eq ""} { set VIVADO "" }
 
 # "xsim" or "icarus". Icarus is what the GitHub checks use.
 if {[info exists env(SIM)]} {
@@ -59,7 +58,7 @@ Usage: run <lesson> <action>      for example: run 03 sim
   test [lessons]          Run every testbench and every planted bug
   build-all [lessons]     Build and measure everything in one Vivado session
   projects [lessons]      Regenerate the .xpr projects
-  lint                    Lint all RTL with Verilator (if installed)
+  lint                    Lint the RTL with Verilator (if installed)
   clean                   Delete the build folder
 }
 }
@@ -96,7 +95,19 @@ proc find_lesson {id} {
     foreach dir [lesson_dirs] {
         if {[string equal -nocase [lesson_id $dir] $id] || [file tail $dir] eq $id} { return $dir }
     }
+    if {[llength [glob -nocomplain -directory $::ROOT "\[1-9\]-*/$id-*"]]} {
+        die "Lesson $id has no lesson.tcl, so this script cannot run it. See the page of the lesson."
+    }
     die "There is no lesson \"$id\". Try: run list"
+}
+
+# The folders of the lessons with these numbers, or of all lessons. An unknown number stops
+# the script, so that a typing mistake cannot look like a success.
+proc chosen_lessons {ids} {
+    if {![llength $ids]} { return [lesson_dirs] }
+    set dirs {}
+    foreach id $ids { lappend dirs [find_lesson $id] }
+    return [lsort -unique $dirs]
 }
 
 # Reads lesson.tcl into a dict, with defaults for everything it leaves out.
@@ -220,6 +231,12 @@ proc xsim_compile {L test with_bug folder} {
     return ""
 }
 
+# A test passes if it says so and nothing complained on the way.
+proc says_pass {test text} {
+    return [expr {[regexp -line "^PASS: $test" $text]
+                  && ![regexp -line {^(FAIL|Error|Fatal|FATAL|ERROR|UVM_FATAL [^:]|UVM_ERROR [^:])} $text]}]
+}
+
 # Runs one testbench. Returns {passed text}.
 proc simulate {L test with_bug} {
     global SIM
@@ -240,9 +257,7 @@ proc simulate {L test with_bug} {
         run_step $folder sim.log [tool xsim] snap -R -nolog
     }
     set text [read_file [file join $folder sim.log]]
-    set passed [expr {[regexp -line "^PASS: $test" $text]
-                      && ![regexp -line {^(FAIL|Error|Fatal|FATAL|ERROR|UVM_FATAL [^:]|UVM_ERROR [^:])} $text]}]
-    return [list $passed $text]
+    return [list [says_pass $test $text] $text]
 }
 
 # Keeps what the testbench printed and drops the simulator's banner.
@@ -268,7 +283,20 @@ proc runnable_tests {L} {
     return $tests
 }
 
+# Says which tests this simulator cannot run. Returns how many.
+proc report_skipped {L {only ""}} {
+    set n 0
+    foreach t [dict get $L tests] {
+        if {$t in [runnable_tests $L] || ($only ne "" && $t ne $only)} continue
+        puts "skip  [dict get $L id] $t: needs Vivado"
+        incr n
+    }
+    return $n
+}
+
 proc do_sim {L only} {
+    set skipped [report_skipped $L $only]
+    if {$skipped && ($only ne "" || ![llength [runnable_tests $L]])} { return 1 }
     if {[dict get $L project_sim] ne ""} { return [do_vivado_sim $L sim_1] }
     set tests [expr {$only eq "" ? [runnable_tests $L] : [list $only]}]
     set ok 1
@@ -285,6 +313,7 @@ proc do_sim {L only} {
 # The planted bug must be caught by at least one test.
 proc do_bug {L} {
     if {[dict get $L bug] eq ""} { puts "Lesson [dict get $L id] has no planted bug."; return 1 }
+    if {![llength [runnable_tests $L]]} { report_skipped $L; return 1 }
     puts "Using [dict get $L bug] in place of the working file."
     if {[dict get $L project_sim] ne ""} { return [do_vivado_sim $L sim_bug] }
     foreach t [runnable_tests $L] {
@@ -363,13 +392,13 @@ proc do_build {L tops mode} {
 proc do_build_all {ids} {
     global BUILD
     set jobs {}
-    foreach dir [lesson_dirs] {
+    foreach dir [chosen_lessons $ids] {
         set L [load_lesson $dir]
-        if {[llength $ids] && [dict get $L id] ni $ids} continue
         foreach t [dict get $L top] { lappend jobs "[dict get $L id]:$t:board" }
         foreach t [dict get $L measure] { lappend jobs "[dict get $L id]:$t:measure" }
         foreach t [dict get $L demo_fail] { if {$t ni [dict get $L measure]} { lappend jobs "[dict get $L id]:$t:board" } }
     }
+    if {![llength $jobs]} { die "These lessons have no design to build." }
     return [vivado [file join $BUILD all] build.tcl {*}$jobs]
 }
 
@@ -387,10 +416,10 @@ proc do_vivado_sim {L {simset ""}} {
 # Runs "sim" and "bug" for every lesson, a few lessons at a time.
 proc do_test {ids jobs} {
     global SIM queue results
-    set queue {}; set results {}; set systems {}
-    foreach dir [lesson_dirs] {
+    set queue {}; set results {}; set systems {}; set skipped 0
+    foreach dir [chosen_lessons $ids] {
         set L [load_lesson $dir]
-        if {[llength $ids] && [dict get $L id] ni $ids} continue
+        incr skipped [report_skipped $L]
         if {![llength [runnable_tests $L]]} continue
         if {[dict get $L project_sim] ne ""} { lappend systems $L; continue }
         lappend queue [list [dict get $L id] sim]
@@ -409,7 +438,9 @@ proc do_test {ids jobs} {
     set bad 0
     foreach r $results { if {![lindex $r 1]} { incr bad; puts "FAILED: [lindex $r 0]" } }
     puts "[expr {$total - $bad}] of $total jobs passed ($SIM)."
-    return [expr {$bad == 0}]
+    if {$skipped} { puts "Skipped, because $SIM cannot run them: $skipped. These testbenches need Vivado." }
+    if {!$total} { puts "Nothing was tested." }
+    return [expr {$total > 0 && $bad == 0}]
 }
 
 proc start_next {} {
@@ -441,11 +472,16 @@ proc do_lint {} {
     set ok 1
     foreach dir [lesson_dirs] {
         set L [load_lesson $dir]
-        set tops [concat [dict get $L top] [dict get $L measure]]
+        set tops [concat [dict get $L top] [dict get $L measure] [dict get $L demo_fail]]
         set files {}
         foreach f [rtl_files $L 0] { lappend files $f }
         # Designs built around Vivado IP have black boxes that Verilator cannot see.
-        if {[dict get $L ip] ne "" || [dict get $L system] ne "" || [dict get $L primitives] ne "" || ![llength $files]} { set tops [dict get $L measure] }
+        if {[dict get $L ip] ne "" || [dict get $L system] ne "" || [dict get $L primitives] ne "" || ![llength $files]} {
+            foreach t $tops { if {$t ni [dict get $L measure]} { puts "skip  [dict get $L id] $t: contains blocks that only Vivado knows" } }
+            set tops [dict get $L measure]
+        } elseif {![llength $tops]} {
+            puts "skip  [dict get $L id]: has no design of its own"
+        }
         set modules {}
         foreach t $tops { lappend modules [dict get [variant_of $L $t] top] }
         foreach t [lsort -unique $modules] {
@@ -483,7 +519,10 @@ proc main {argv} {
         "" - help - -h - --help { help; return 1 }
         list  { do_list; return 1 }
         lint  { return [do_lint] }
-        projects  { return [vivado [file join $BUILD projects] projects.tcl {*}[lrange $argv 1 end]] }
+        projects  {
+            chosen_lessons [lrange $argv 1 end]
+            return [vivado [file join $BUILD projects] projects.tcl {*}[lrange $argv 1 end]]
+        }
         build-all { return [do_build_all [lrange $argv 1 end]] }
         clean { file delete -force {*}[glob -nocomplain -directory $BUILD *]; return 1 }
         test  {

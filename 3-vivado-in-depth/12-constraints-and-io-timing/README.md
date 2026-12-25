@@ -9,7 +9,8 @@ outside, and it will find a bug that an ordinary simulation can miss.
 ## The idea
 
 Vivado knows every delay *inside* the chip. It knows nothing about the outside until you write it down.
-Our imaginary converter (ADC) has this data sheet, much like a real one:
+Our imaginary converter (ADC) has this data sheet, much like a real one. It talks over **SPI**, the most common link to small chips:
+a clock (`sclk`), a wire that selects the chip (`cs_n`) and a data wire.
 
 | | min | max |
 |---|---:|---:|
@@ -59,11 +60,18 @@ Read [`adc_timing.xdc`](constraints/adc_timing.xdc) from top to bottom. It has f
 2. **`set_input_delay`** says when the data arrives at our pin, counted from `sclk`: the board, plus the ADC, plus the board.
    The *max* is for setup and the *min* is for hold.
 3. **`set_output_delay`** says what the ADC needs from us.
-4. **`set_multicycle_path`** says *which* clock edge catches the data. Vivado assumes the very next one. A setup exception nearly
-   always needs a hold exception to go with it, one smaller.
+4. **`set_multicycle_path`** says *which* clock edge catches the data. Vivado assumes the very next one. Moving the setup check
+   moves the hold check too, so a setup exception nearly always needs a hold exception that moves it back, usually one smaller.
+   When data goes from a slow clock to a fast one, the hold line also needs **`-end`**. Without it Vivado counts in periods of the slow
+   clock, the hold check always passes, and nobody notices.
 
 There is a fifth in [`basys3.xdc`](constraints/basys3.xdc): **`set_false_path`** says "do not check this". It is right for a button
 that goes through a synchroniser, and wrong as a way to make a red number go away.
+
+**Order matters.** Vivado reads constraints from top to bottom, one file after the other. A clock must exist before a line that uses it,
+so `basys3.xdc`, which makes `clk`, comes before `adc_timing.xdc`. Write clocks first, then input and output delays, then exceptions.
+For the exceptions it is not the order that decides. If two of them cover the same path, this one wins, strongest first: `set_clock_groups`,
+`set_false_path`, `set_max_delay` and `set_min_delay`, `set_multicycle_path`. So one broad false path can silently switch off a careful `set_max_delay`.
 
 ## Build
 
@@ -75,14 +83,16 @@ that goes through a synchroniser, and wrong as a way to make a red number go awa
 <!-- results:end -->
 
 `impl_1` passes. `impl_adc_board_early` fails, and no simulation was needed to find out: with
-honest constraints, Vivado did the sum above by itself, for the slowest chip at the worst temperature.
+honest constraints, Vivado did the sum above by itself, for the slowest chip at the worst temperature. Its answer is a little better
+than ours, because we rounded the delays of the pins up.
 
 Open its implemented design, choose **Report Timing Summary**, and double-click the worst path from `adc_sclk` to `clk`. You can find each
 step of the journey, including your own 14 ns as *input delay*.
 
 ## Try it yourself
 
-1. Delete the `set_input_delay` lines and build again. The timing passes. What does **Report Methodology** say? (Look for `TIMING-18`.)
+1. Delete the two `set_input_delay` lines in `adc_timing_early.xdc` and build again. The timing passes, because nothing checks that path any more.
+   Where does Vivado admit it? Open **Report Timing Summary** → *Check Timing* → *no_input_delay*.
 2. The ADC is replaced by a slower one that needs 20 ns. Does the late version still work? Work it out first, then change the constraint.
 3. Constrain `adc_cs_n` without the multicycle lines, and explain the number you get.
 

@@ -41,7 +41,7 @@ set_property -dict {PACKAGE_PIN N3   IOSTANDARD LVCMOS33} [get_ports {led[13]}]
 set_property -dict {PACKAGE_PIN P1   IOSTANDARD LVCMOS33} [get_ports {led[14]}]
 set_property -dict {PACKAGE_PIN L1   IOSTANDARD LVCMOS33} [get_ports {led[15]}]
 
-## USB serial port, named from the computer's side
+## USB serial port, named from the FPGA's side: RsTx goes out
 set_property -dict {PACKAGE_PIN A18  IOSTANDARD LVCMOS33} [get_ports {RsTx}]
 
 ## People and LEDs are slow, and inputs go through synchronisers, so these pins

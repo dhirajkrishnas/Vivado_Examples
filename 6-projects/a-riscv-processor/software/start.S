@@ -1,4 +1,6 @@
 # The first instructions after reset. C needs a stack and cleared variables.
+# Variables with a starting value (.data) get it from the bitstream, so a reset with the
+# button does not bring it back. Set such variables in main if that matters.
     .section .text.init
     .globl _start
 _start:

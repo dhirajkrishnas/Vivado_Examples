@@ -1,6 +1,6 @@
-// Sends one line of text when the test is finished, for example
+// Sends one line of text when the test is finished. It looks like this (made-up numbers):
 //
-//   W 0104A2F0 R 01061B34 J 06A0D211 E 00000000
+//   W 01327000 R 0115CA00 J 02A0D211 E 00000000
 //
 // The numbers are clock cycles for writing, reading and jumping, and the errors.
 module report_sender #(

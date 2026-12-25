@@ -34,8 +34,8 @@ set_property -dict {PACKAGE_PIN N3   IOSTANDARD LVCMOS33} [get_ports {led[13]}]
 set_property -dict {PACKAGE_PIN P1   IOSTANDARD LVCMOS33} [get_ports {led[14]}]
 set_property -dict {PACKAGE_PIN L1   IOSTANDARD LVCMOS33} [get_ports {led[15]}]
 
-## People and LEDs are slow, and inputs go through synchronisers, so these pins
-## have no timing requirement of their own.
+## This design has no clock, and people and LEDs are slow, so there is no timing
+## to meet at these pins.
 set_false_path -from [get_ports {sw[*]}]
 set_false_path -to   [get_ports {led[*]}]
 

@@ -50,7 +50,7 @@ module stopwatch_tb;
         repeat (5) @(negedge clk);
         btnC = 0;
         repeat (30) @(negedge clk);
-        if (reading(0) != 0) begin $display("  did not start at zero"); errors = errors + 1; end
+        if (reading(0) !== 0) begin $display("  did not start at zero"); errors = errors + 1; end
 
         press_start_stop;
         repeat (123 * HUNDREDTH) @(negedge clk);
@@ -61,8 +61,8 @@ module stopwatch_tb;
         second = reading(0);
 
         $display("  ran for 1.23 s of stopwatch time, display shows %0d%0d.%0d%0d", shown[3], shown[2], shown[1], shown[0]);
-        if (first < 123 || first > 124) errors = errors + 1;
-        if (first != second) begin $display("  kept counting after stop"); errors = errors + 1; end
+        if (first !== 123 && first !== 124) errors = errors + 1;       // !== so that x is wrong too
+        if (first !== second) begin $display("  kept counting after stop"); errors = errors + 1; end
         if (errors == 0) $display("PASS: stopwatch_tb");
         else             $display("FAIL: stopwatch_tb (%0d errors)", errors);
         $finish;

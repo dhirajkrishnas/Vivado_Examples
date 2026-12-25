@@ -25,8 +25,9 @@ set_property -dict {PACKAGE_PIN J18  IOSTANDARD LVCMOS33} [get_ports {vgaBlue[3]
 set_property -dict {PACKAGE_PIN P19  IOSTANDARD LVCMOS33} [get_ports {Hsync}]
 set_property -dict {PACKAGE_PIN R19  IOSTANDARD LVCMOS33} [get_ports {Vsync}]
 
-## People and LEDs are slow, and inputs go through synchronisers, so these pins
-## have no timing requirement of their own.
+## The button and switches are slow and go through synchronisers. The monitor gets no
+## clock from us, and all VGA pins come straight from registers, so a few ns of
+## difference between them do not matter: a pixel lasts 40 ns.
 set_false_path -from [get_ports {btnC sw[*]}]
 set_false_path -to   [get_ports {vgaRed[*] vgaGreen[*] vgaBlue[*] Hsync Vsync}]
 

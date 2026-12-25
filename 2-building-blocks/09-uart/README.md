@@ -49,6 +49,9 @@ also sends a glitch that is not a start bit, and a byte with its stop bit missin
 The receiver looks near the *start* of each bit instead of the middle. With a perfect clock that works. With a
 sender that is 3% slow, it falls behind by a third of a bit at the end and reads the bit before. This is the kind of
 bug that works on your desk and fails at the customer's.
+
+The last message, about a glitch, has the same cause. A receiver that looks this early is
+still inside the glitch, and takes it for a start bit.
 </details>
 
 ## Build
@@ -59,14 +62,34 @@ bug that works on your desk and fails at the customer's.
 | `uart_echo` | 62 | 71 | 0 | 0 | +5.36 ns | 216 MHz | passed |
 <!-- results:end -->
 
-On a board you would open the USB serial port in a terminal program at 115200 baud, 8 data
-bits, no parity, 1 stop bit.
+### Talk to a board
+
+You need a program that opens a serial port. On Windows, [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) is free:
+
+1. Connect the board, load the bitstream, and open **Device Manager** → **Ports (COM & LPT)**. Note the number of the *USB Serial Port*, such as `COM5`.
+2. In PuTTY, choose **Serial**, type that port under *Serial line* and `115200` under *Speed*.
+3. Under **Connection** → **Serial**, check 8 data bits, 1 stop bit and no parity, and set *Flow control* to **None**. Then click **Open**.
+4. Type `Hello`. You should see `hELLO`. PuTTY itself shows nothing that you type, so every letter on the screen came from the FPGA.
+
+On Linux, try `screen /dev/ttyUSB1 115200`; the number may differ. These steps have not been tried with a real board.
+
+### A limit of this design
+
+`uart_tx` needs one clock cycle between two bytes, so it takes 8,681 cycles per byte. A sender that never pauses needs only
+8,680. The echo therefore falls behind by one cycle per byte, and after about 8,680 bytes without a pause one byte is lost. Nobody
+types like that, but a long paste could do it. A bigger buffer only delays the loss, so exercise 3 removes the cause.
 
 ## Try it yourself
 
-1. Send `HI` and a new line whenever `btnC` is released.
+1. Send `HI` and a new line whenever `btnU` is released. (`btnC` is the reset, so nothing works while it is pressed.) Add
+   `common/rtl/debouncer.v` with **Add Sources**, and copy the line for `btnU` from the [full pin list](../../common/constraints/basys3_all_pins.xdc).
 2. Add a parity bit to both modules, and a test that flips a bit on the way.
-3. How far off can the sender's speed be? Change the numbers in the test until it fails, then
+3. Let `uart_tx` accept the next byte in the *last* cycle of the stop bit, so that no cycle is lost. First change
+   `uart_tx_tb` so that it offers the next byte in that cycle, and watch it fail.
+4. How far off can the sender's speed be? Change the numbers in the test until it fails, then
    explain the result with a calculation.
+
+> `uart_rx.v` and `uart_tx.v` are in `common/rtl`, and later lessons use them too. For exercises 2 and 3, change them, try it, and then undo it with
+> `git restore common/rtl` in the main folder.
 
 **Next:** [10 · FIFO](../10-fifo-and-coverage)

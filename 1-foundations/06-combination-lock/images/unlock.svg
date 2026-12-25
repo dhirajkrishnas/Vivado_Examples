@@ -1,44 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 306" font-family="ui-monospace, Consolas, monospace" font-size="13" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 324" font-family="ui-monospace, Consolas, monospace" font-size="13" role="img">
 <title>The right code after a wrong one</title>
 <rect width="100%" height="100%" rx="6" fill="#ffffff"/>
-<line x1="150.0" y1="42" x2="150.0" y2="284" stroke="#d8dee4"/>
-<text x="150.0" y="299" text-anchor="middle" fill="#57606a" font-size="11">500 ns</text>
-<line x1="330.0" y1="42" x2="330.0" y2="284" stroke="#d8dee4"/>
-<text x="330.0" y="299" text-anchor="middle" fill="#57606a" font-size="11">524 ns</text>
-<line x1="510.0" y1="42" x2="510.0" y2="284" stroke="#d8dee4"/>
-<text x="510.0" y="299" text-anchor="middle" fill="#57606a" font-size="11">548 ns</text>
-<line x1="690.0" y1="42" x2="690.0" y2="284" stroke="#d8dee4"/>
-<text x="690.0" y="299" text-anchor="middle" fill="#57606a" font-size="11">572 ns</text>
-<line x1="870.0" y1="42" x2="870.0" y2="284" stroke="#d8dee4"/>
-<text x="870.0" y="299" text-anchor="middle" fill="#57606a" font-size="11">596 ns</text>
-<line x1="1050.0" y1="42" x2="1050.0" y2="284" stroke="#d8dee4"/>
-<text x="1050.0" y="299" text-anchor="middle" fill="#57606a" font-size="11">620 ns</text>
-<text x="138" y="64" text-anchor="end" fill="#24292f">clk</text>
-<polyline points="150.0,68 187.5,68 187.5,50 225.0,50 225.0,68 262.5,68 262.5,50 300.0,50 300.0,68 337.5,68 337.5,50 375.0,50 375.0,68 412.5,68 412.5,50 450.0,50 450.0,68 487.5,68 487.5,50 525.0,50 525.0,68 562.5,68 562.5,50 600.0,50 600.0,68 637.5,68 637.5,50 675.0,50 675.0,68 712.5,68 712.5,50 750.0,50 750.0,68 787.5,68 787.5,50 825.0,50 825.0,68 862.5,68 862.5,50 900.0,50 900.0,68 937.5,68 937.5,50 975.0,50 975.0,68 1012.5,68 1012.5,50 1050.0,50" fill="none" stroke="#0969da" stroke-width="1.6"/>
-<text x="138" y="98" text-anchor="end" fill="#24292f">up</text>
-<polyline points="150.0,102 300.0,102 300.0,84 375.0,84 375.0,102 450.0,102 450.0,84 525.0,84 525.0,102 1050.0,102" fill="none" stroke="#0969da" stroke-width="1.6"/>
-<text x="138" y="132" text-anchor="end" fill="#24292f">left</text>
-<polyline points="150.0,136 600.0,136 600.0,118 675.0,118 675.0,136 1050.0,136" fill="none" stroke="#0969da" stroke-width="1.6"/>
-<text x="138" y="166" text-anchor="end" fill="#24292f">right</text>
-<polyline points="150.0,170 750.0,170 750.0,152 825.0,152 825.0,170 1050.0,170" fill="none" stroke="#0969da" stroke-width="1.6"/>
-<text x="138" y="200" text-anchor="end" fill="#24292f">entered</text>
-<polygon points="150.0,195.0 154.0,186 333.5,186 337.5,195.0 333.5,204 154.0,204" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="243.8" y="199.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
-<polygon points="337.5,195.0 341.5,186 483.5,186 487.5,195.0 483.5,204 341.5,204" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="412.5" y="199.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
-<polygon points="487.5,195.0 491.5,186 633.5,186 637.5,195.0 633.5,204 491.5,204" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="562.5" y="199.5" text-anchor="middle" fill="#24292f" font-size="12">2</text>
-<polygon points="637.5,195.0 641.5,186 783.5,186 787.5,195.0 783.5,204 641.5,204" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="712.5" y="199.5" text-anchor="middle" fill="#24292f" font-size="12">3</text>
-<polygon points="787.5,195.0 791.5,186 1046.0,186 1050.0,195.0 1046.0,204 791.5,204" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="918.8" y="199.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
-<text x="138" y="234" text-anchor="end" fill="#24292f">mistakes</text>
-<polygon points="150.0,229.0 154.0,220 183.5,220 187.5,229.0 183.5,238 154.0,238" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="168.8" y="233.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
-<polygon points="187.5,229.0 191.5,220 1046.0,220 1050.0,229.0 1046.0,238 191.5,238" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
-<text x="618.8" y="233.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
-<text x="138" y="268" text-anchor="end" fill="#24292f">open</text>
-<polyline points="150.0,272 787.5,272 787.5,254 937.5,254 937.5,272 1050.0,272" fill="none" stroke="#0969da" stroke-width="1.6"/>
-<line x1="787.5" y1="21" x2="787.5" y2="284" stroke="#bc4c00" stroke-dasharray="3 3"/>
-<text x="782.5" y="18" text-anchor="end" fill="#bc4c00">fourth correct press: open</text>
+<line x1="150.0" y1="60" x2="150.0" y2="302" stroke="#d8dee4"/>
+<text x="150.0" y="317" text-anchor="middle" fill="#57606a" font-size="11">8550 ns</text>
+<line x1="330.0" y1="60" x2="330.0" y2="302" stroke="#d8dee4"/>
+<text x="330.0" y="317" text-anchor="middle" fill="#57606a" font-size="11">8586 ns</text>
+<line x1="510.0" y1="60" x2="510.0" y2="302" stroke="#d8dee4"/>
+<text x="510.0" y="317" text-anchor="middle" fill="#57606a" font-size="11">8622 ns</text>
+<line x1="690.0" y1="60" x2="690.0" y2="302" stroke="#d8dee4"/>
+<text x="690.0" y="317" text-anchor="middle" fill="#57606a" font-size="11">8658 ns</text>
+<line x1="870.0" y1="60" x2="870.0" y2="302" stroke="#d8dee4"/>
+<text x="870.0" y="317" text-anchor="middle" fill="#57606a" font-size="11">8694 ns</text>
+<line x1="1050.0" y1="60" x2="1050.0" y2="302" stroke="#d8dee4"/>
+<text x="1050.0" y="317" text-anchor="middle" fill="#57606a" font-size="11">8730 ns</text>
+<text x="138" y="82" text-anchor="end" fill="#24292f">clk</text>
+<polyline points="150.0,86 175.0,86 175.0,68 200.0,68 200.0,86 225.0,86 225.0,68 250.0,68 250.0,86 275.0,86 275.0,68 300.0,68 300.0,86 325.0,86 325.0,68 350.0,68 350.0,86 375.0,86 375.0,68 400.0,68 400.0,86 425.0,86 425.0,68 450.0,68 450.0,86 475.0,86 475.0,68 500.0,68 500.0,86 525.0,86 525.0,68 550.0,68 550.0,86 575.0,86 575.0,68 600.0,68 600.0,86 625.0,86 625.0,68 650.0,68 650.0,86 675.0,86 675.0,68 700.0,68 700.0,86 725.0,86 725.0,68 750.0,68 750.0,86 775.0,86 775.0,68 800.0,68 800.0,86 825.0,86 825.0,68 850.0,68 850.0,86 875.0,86 875.0,68 900.0,68 900.0,86 925.0,86 925.0,68 950.0,68 950.0,86 975.0,86 975.0,68 1000.0,68 1000.0,86 1025.0,86 1025.0,68 1050.0,68" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="116" text-anchor="end" fill="#24292f">up</text>
+<polyline points="150.0,120 600.0,120 600.0,102 650.0,102 650.0,120 700.0,120 700.0,102 750.0,102 750.0,120 1050.0,120" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="150" text-anchor="end" fill="#24292f">left</text>
+<polyline points="150.0,154 200.0,154 200.0,136 250.0,136 250.0,154 300.0,154 300.0,136 350.0,136 350.0,154 400.0,154 400.0,136 450.0,136 450.0,154 500.0,154 500.0,136 550.0,136 550.0,154 800.0,154 800.0,136 850.0,136 850.0,154 1050.0,154" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="184" text-anchor="end" fill="#24292f">right</text>
+<polyline points="150.0,188 900.0,188 900.0,170 950.0,170 950.0,188 1050.0,188" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<text x="138" y="218" text-anchor="end" fill="#24292f">entered</text>
+<polygon points="150.0,213.0 154.0,204 221.0,204 225.0,213.0 221.0,222 154.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="187.5" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<polygon points="225.0,213.0 229.0,204 321.0,204 325.0,213.0 321.0,222 229.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="275.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
+<polygon points="325.0,213.0 329.0,204 421.0,204 425.0,213.0 421.0,222 329.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="375.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">2</text>
+<polygon points="425.0,213.0 429.0,204 521.0,204 525.0,213.0 521.0,222 429.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="475.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">3</text>
+<polygon points="525.0,213.0 529.0,204 621.0,204 625.0,213.0 621.0,222 529.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="575.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<polygon points="625.0,213.0 629.0,204 721.0,204 725.0,213.0 721.0,222 629.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="675.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
+<polygon points="725.0,213.0 729.0,204 821.0,204 825.0,213.0 821.0,222 729.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="775.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">2</text>
+<polygon points="825.0,213.0 829.0,204 921.0,204 925.0,213.0 921.0,222 829.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="875.0" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">3</text>
+<polygon points="925.0,213.0 929.0,204 1046.0,204 1050.0,213.0 1046.0,222 929.0,222" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="987.5" y="217.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<text x="138" y="252" text-anchor="end" fill="#24292f">mistakes</text>
+<polygon points="150.0,247.0 154.0,238 521.0,238 525.0,247.0 521.0,256 154.0,256" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="337.5" y="251.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<polygon points="525.0,247.0 529.0,238 921.0,238 925.0,247.0 921.0,256 529.0,256" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="725.0" y="251.5" text-anchor="middle" fill="#24292f" font-size="12">1</text>
+<polygon points="925.0,247.0 929.0,238 1046.0,238 1050.0,247.0 1046.0,256 929.0,256" fill="#fbefff" stroke="#8250df" stroke-width="1.2"/>
+<text x="987.5" y="251.5" text-anchor="middle" fill="#24292f" font-size="12">0</text>
+<text x="138" y="286" text-anchor="end" fill="#24292f">open</text>
+<polyline points="150.0,290 925.0,290 925.0,272 1025.0,272 1025.0,290 1050.0,290" fill="none" stroke="#0969da" stroke-width="1.6"/>
+<line x1="525.0" y1="21" x2="525.0" y2="302" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="530.0" y="18" text-anchor="start" fill="#bc4c00">fourth press of a wrong code: one mistake</text>
+<line x1="925.0" y1="39" x2="925.0" y2="302" stroke="#bc4c00" stroke-dasharray="3 3"/>
+<text x="920.0" y="36" text-anchor="end" fill="#bc4c00">fourth press of the right code: open</text>
 </svg>

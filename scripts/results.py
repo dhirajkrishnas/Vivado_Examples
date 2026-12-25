@@ -5,6 +5,9 @@ python scripts/results.py
 Reads the result.txt files that "run build-all" leaves in build/, and rewrites
 the table between the "results" markers of each lesson page and docs/RESULTS.md.
 Nobody types these numbers by hand.
+
+A design that has no result.txt keeps the row it already has in docs/RESULTS.md, so you
+can rebuild one lesson without losing the others. The script names those designs.
 """
 import pathlib
 import re
@@ -19,6 +22,17 @@ def load():
         r = dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
         results.setdefault(r["lesson"], {})[r["top"]] = r
     return results
+
+
+def old_rows():
+    """{lesson folder name: {top: row}} from the present docs/RESULTS.md."""
+    path, rows, lesson = ROOT / "docs" / "RESULTS.md", {}, None
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        if m := re.match(r"### \[(.+?)\]", line):
+            lesson = rows.setdefault(m[1], {})
+        elif lesson is not None and (m := re.match(r"\| `(\w+)` \|", line)):
+            lesson[m[1]] = line
+    return rows
 
 
 def tops_in_order(lesson, found):
@@ -65,19 +79,24 @@ def bitstream_sizes():
 
 def main():
     bitstream_sizes()
-    results = load()
+    results, old = load(), old_rows()
     everything = []
     for lesson in sorted(p.parent for p in ROOT.glob("[1-9]-*/*/lesson.tcl")):
         number = lesson.name.split("-")[0]
-        found = results.get(number, {})
-        with_power = any("power_real" in r for r in found.values())
+        found, before = results.get(number, {}), old.get(lesson.name, {})
+        with_power = any("power_real" in r for r in found.values()) or any(line.endswith(" mW |") for line in before.values())
         head = HEAD.replace(" Checks |", " Checks | Dynamic power |") if with_power else HEAD
         if with_power:
             head += "---:|"
-        rows = [row(found[t], with_power) for t in tops_in_order(lesson, found)]
+        tops = tops_in_order(lesson, {**before, **found})
+        rows = [row(found[t], with_power) if t in found else before[t] for t in tops]
+        for t in tops:
+            if t not in found:
+                stopped = (ROOT / "build" / number / t).is_dir()
+                print(f"{lesson.name} {t}: kept the old row, {'BECAUSE ITS LAST BUILD STOPPED' if stopped else 'no new result'}")
         if not rows:
             continue
-        if (lesson / "README.md").exists():
+        if found and (lesson / "README.md").exists():
             replace(lesson / "README.md", "\n".join([head] + rows))
         link = f"../{lesson.relative_to(ROOT).as_posix()}"
         everything += [f"\n### [{lesson.name}]({link})\n", head] + rows

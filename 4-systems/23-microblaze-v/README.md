@@ -52,17 +52,20 @@ Open [`vivado/23-microblaze-v.xpr`](vivado). In *Sources*, double-click **system
 
 ## Draw it yourself
 
-This is the skill to take away, and it takes ten minutes:
+This is the skill to take away, and it takes ten minutes. It is an exercise in drawing: compare the result with **system**, which stays the design that is built and simulated.
 
 1. **Flow Navigator** → **Create Block Design**. Call it `my_system`.
 2. Press **+**, search for *MicroBlaze V*, add it.
 3. A green bar appears. Click **Run Block Automation**: 32 KB of local memory, debug enabled, and a *New External Port* as the clock.
 4. Press **+** and add **AXI UART Lite**. Double-click it and set 115200 baud.
-5. Drag `axi_panel` from *Sources* into the drawing. A Verilog module can be a block, without packaging.
+5. Right-click an empty place → **Add Module** → `axi_panel`. A Verilog module can be a block, without packaging.
 6. Click **Run Connection Automation** and tick everything. The bus and the reset appear.
 7. Right-click a free pin, such as `leds`, and choose **Make External**.
 8. In the Address Editor, set the addresses of the table above. Press **F6**.
-9. In *Sources*, right-click the drawing → **Create HDL Wrapper**.
+9. In *Sources*, right-click the drawing → **Create HDL Wrapper**. That is a Verilog file with your drawing inside.
+
+To put a drawing like this on a board, three things are still missing: the wrapper must be the top module (right-click → **Set as Top**), a constraints file must give a pin to every port of the wrapper, under
+exactly its name (Vivado calls them `leds_0` and so on), and the processor needs a program (**Tools** → **Associate ELF Files**). For **system** all three are done, with `soc_board.v` in the place of the wrapper: look at them there.
 
 ## Simulate
 
@@ -84,7 +87,7 @@ sits in reset for ever. When a processor does nothing at all, look at the clock 
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `soc_board` | 2037 | 1912 | 8 | 0 | +0.68 ns | 107 MHz | passed |
+| `soc_board` | 2013 | 1912 | 8 | 0 | +1.36 ns | 116 MHz | passed |
 <!-- results:end -->
 
 The bitstream already contains the program, because the project knows which memory `program.elf` belongs to (**Tools** → **Associate ELF Files**).
@@ -98,10 +101,17 @@ cd software
 python build.py
 ```
 
-`build.py` finds the RISC-V compiler that comes with the Vivado installation. Then generate the bitstream again. Vivado only replaces the contents of the memory, so
+This needs [Python](https://www.python.org), version 3.8 or later. `build.py` finds the RISC-V compiler that comes with the Vivado installation. Then generate the bitstream again. Vivado only replaces the contents of the memory, so
 synthesis and routing do not run a second time.
 
 Larger programs are usually written in **Vitis**, AMD's software tool, with ready-made drivers. Here you see everything that such a tool does behind your back: about 70 lines.
+
+## Asking, or being called?
+
+`main.c` asks the UART and the button again and again: "anything new?" This is called **polling**. It is simple, and fine while the loop is short. But as soon as one job in the loop takes long, everything else waits.
+The other way is an **interrupt**: a peripheral raises a wire, the processor drops what it is doing, runs a short function (the *handler*), and goes back. AXI UART Lite has such a wire, `interrupt`, and MicroBlaze V has one input for it.
+With several sources, the block *AXI Interrupt Controller* goes in between. The software must tell the processor where the handler is (register `mtvec`) and switch interrupts on (`mie` and `mstatus`), and the handler must end with the
+instruction `mret`. Exercise 4 shows why people take that trouble.
 
 ## MicroBlaze V or the processor of project A?
 
@@ -112,6 +122,8 @@ all of AMD's software supports it.
 
 1. Print the number of button presses in place of the word "Button".
 2. Add an **AXI Timer** from the catalog and let an LED blink exactly once a second.
-3. Give the processor a hardware multiplier (double-click it). How many LUTs does it cost, and how much shorter is the program? (Change `-march=rv32i` in `build.py` to `rv32im`.)
+3. Print the brightness as a decimal number, with `/ 10` and `% 10`. How much longer is the program? Then give the processor a hardware multiplier and divider (double-click it) and change `-march=rv32i` in `build.py` to `rv32im`.
+   What does that cost in LUTs, and what does it save in the program?
+4. Give the main loop a slow job: `for (volatile int i = 0; i < 3000; i++) { }`. Run `build.py` and the simulation again. Which checks fail, though no part is broken? Which of the jobs in the loop would you give to an interrupt?
 
 **Next:** [24 · High-level synthesis](../24-high-level-synthesis)

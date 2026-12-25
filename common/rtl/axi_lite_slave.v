@@ -72,8 +72,9 @@ module axi_lite_slave #(
         end
     end
 
-    // Reading: take a new address whenever there is room for the answer.
-    assign s_axi_arready = !s_axi_rvalid || s_axi_rready;
+    // Reading: take a new address when no answer is waiting. "|| s_axi_rready" would be
+    // faster, but AXI allows no path from an input straight to an output of a port.
+    assign s_axi_arready = !s_axi_rvalid;
     assign s_axi_rresp   = 2'b00;
     assign rd_en   = s_axi_arvalid && s_axi_arready;
     assign rd_addr = s_axi_araddr;

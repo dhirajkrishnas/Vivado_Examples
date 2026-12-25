@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// Measures two whole frames in nanoseconds, as a monitor would.
+// Measures one whole frame in nanoseconds, from one vsync to the next, as a monitor would.
 module svga_timing_tb;
     reg clk = 0, rst = 1;
     wire [10:0] x;

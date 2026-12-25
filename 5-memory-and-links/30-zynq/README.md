@@ -49,7 +49,11 @@ flowchart LR
 2. Double-click it. Under *PS-PL Configuration*, open **HP Slave AXI Interface** → *S AXI HP0*.
 3. Add *AXI Direct Memory Access*. Switch **Scatter Gather** off, set the width of the length register to 23 bits and the stream to 8 bits.
 4. Click **Run Connection Automation** and tick everything. Look at the buses that appear, and at the *Address Editor*.
-5. Right-click `M_AXIS_MM2S` and `S_AXIS_S2MM` of the DMA → **Make External**. The filter goes between them.
+5. Right-click `M_AXIS_MM2S` and `S_AXIS_S2MM` of the DMA → **Make External**. The filter goes between them. Rename the two new ports to `to_filter` and `from_filter`, because [`zynq_board.sv`](rtl/zynq_board.sv) uses these names.
+   Click `from_filter` and switch on *TLAST* and *TKEEP* in its properties.
+6. The filter needs a clock and a reset. Right-click an empty place → **Create Port**, and make two outputs: `clk`, of type *Clock*, and `resetn`, of type *Reset*. Connect them to `FCLK_CLK0` of the processing system and to
+   `peripheral_aresetn` of the *Processor System Reset* block.
+7. **Validate Design**. Then compare your drawing with `system.bd`.
 
 ## Simulate
 
@@ -74,8 +78,9 @@ your software hangs in `wait()`, look here first.
 
 The processor itself does not appear in this table. It costs no LUTs, because it is not made of them. Compare that with lesson 23.
 
-**On a board:** a Zynq starts its processor first, and the processor loads the FPGA. The easiest way is [PYNQ](http://www.pynq.io), a Linux with Python. Copy the bitstream as `zynq_board.bit`, the
-description of the block design (`system.hwh`, which Vivado puts into `bd/system/hw_handoff`) as `zynq_board.hwh`, and [`edges.py`](software/edges.py) to the board, and run it:
+**On a board** (nobody has tried this yet): a Zynq starts its processor first, and the processor loads the FPGA. The easiest way is [PYNQ](http://www.pynq.io), a Linux with Python. Copy the bitstream as `zynq_board.bit`, the
+description of the block design (`system.hwh`, which Vivado puts into `bd/system/hw_handoff`) as `zynq_board.hwh`, and [`edges.py`](software/edges.py) to the board. Only the administrator (`root`) may load a new design into the FPGA. The Jupyter notebooks of PYNQ already run as `root`,
+so paste the program into one. From a terminal, become `root` first with `sudo -i`. This is the heart of it:
 
 ```python
 overlay.dma.recvchannel.transfer(target)

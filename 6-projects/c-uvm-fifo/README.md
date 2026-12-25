@@ -40,8 +40,8 @@ trusts only what the monitor has *seen*, not what the driver *wanted*.
 
 ## Simulate
 
-Open [`vivado/c-uvm-fifo.xpr`](vivado) and run it. The first run takes a while, because the UVM library is compiled too. The test plays five scenarios, and at the end the monitor reports its **coverage**: did the FIFO become full? Was it
-read while empty? If something interesting never happened, the test fails, even if nothing went wrong.
+Open [`vivado/c-uvm-fifo.xpr`](vivado) and run it. The first run takes a while, because the UVM library is compiled too. The test plays five scenarios and then empties the FIFO. In every clock cycle the scoreboard compares
+`count`, `in_ready` and `out_valid` with its own list of words, and it checks every word that comes out. At the end the monitor reports its **coverage**: did the FIFO become full? Was it read while empty? If something interesting never happened, the test fails, even if nothing went wrong.
 
 **Find the bug:** make `sim_bug` active.
 
@@ -52,6 +52,10 @@ The FIFO counts a read whenever `out_ready` is 1, also when it is empty. The rea
 
 ## Try it yourself
 
-1. Write a sequence that fills the FIFO completely, and then empties it completely. Start it from a new test, `class full_test extends fifo_test`.
-2. Choose the test from outside: `+UVM_TESTNAME=full_test` in the simulation settings (*More options*).
+1. Write a sequence that fills the FIFO completely, and then empties it completely. Start it from a new test, `class full_test extends fifo_test`. In its `run_phase`,
+   raise an objection, call `super.run_phase(phase)`, and only then start your sequence. Without the call the test fails, because too few words are checked and some situations never happen. Write exactly 16 words before you read:
+   word 17 would never go in, and after 1 ms the test would stop with a timeout.
+2. Choose the test from outside: **Settings → Simulation**, tab **Simulation**, and write `-testplusarg UVM_TESTNAME=full_test` into `xsim.simulate.xsim.more_options`.
 3. Write a driver that sometimes breaks the rules by withdrawing an offer. Put it into the environment through the factory: `set_type_override_by_type`.
+
+This was the last project. **Back to:** [all lessons](../../README.md)

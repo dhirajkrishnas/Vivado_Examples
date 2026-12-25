@@ -1,16 +1,20 @@
 // The LiteFury with one transceiver at 5 Gbit/s, driven by the IP block Aurora 8B10B.
 //
-//   led[0] the link is up    led[1] blinks while data flows    led[2] there was an error
+//   led[0] the link is up    led[1] blinks while data flows    led[2] there was an error,
+//                                                              at any time since the reset
 //
 // loopback = 010 sends the signal back to the receiver just before the pins of the chip.
 module transceiver_board (
-    input  logic       sys_clk_p, sys_clk_n,  // 200 MHz, always running
-    input  logic       ref_clk_p, ref_clk_n,  // 100 MHz, very clean, only for the transceiver
-    input  logic       rst_n,
+    input  logic       sys_clk_p, sys_clk_n,  // 200 MHz, from the card itself
+    input  logic       ref_clk_p, ref_clk_n,  // 100 MHz, very clean, from the computer
+    output logic       clkreq_n,              // 0: "please send me that clock"
+    input  logic       rst_n,                 // from the computer
     output logic       tx_p, tx_n,
     input  logic       rx_p, rx_n,
     output logic [3:0] led_n                  // these LEDs light up at 0
 );
+    assign clkreq_n = 1'b0;
+
     // --- a slow clock to start everything up: 200 / 4 = 50 MHz ---
     logic clk_200, divided, clk_50;
     IBUFDS u_in (.I(sys_clk_p), .IB(sys_clk_n), .O(clk_200));
@@ -47,5 +51,12 @@ module transceiver_board (
         .clk, .rst(link_rst || !up), .tx_data, .tx_valid, .tx_ready, .rx_data, .rx_valid, .received, .errors
     );
 
-    always_ff @(posedge clk) led_n <= ~{1'b0, errors != 0, received[26], up};
+    // The tester starts again with every new link. This remembers an error until the reset.
+    logic failed;
+    always_ff @(posedge clk) begin
+        if (link_rst)         failed <= 1'b0;
+        else if (errors != 0) failed <= 1'b1;
+    end
+
+    always_ff @(posedge clk) led_n <= ~{1'b0, failed, received[26], up};
 endmodule

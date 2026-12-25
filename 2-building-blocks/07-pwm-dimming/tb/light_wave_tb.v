@@ -29,7 +29,7 @@ module light_wave_tb;
                 angle = (s - 32 * i + 512) % 512;
                 level = (angle < 256) ? angle : 511 - angle;
                 want  = sw[0] ? level : level * level / 256;
-                if (on[i] != want) begin
+                if (on[i] !== want) begin              // !== also catches unknown (x)
                     if (errors < 5) $display("  step %0d LED %0d: brightness %0d, expected %0d", s, i, on[i], want);
                     errors = errors + 1;
                 end

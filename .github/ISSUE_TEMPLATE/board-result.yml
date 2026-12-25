@@ -1,0 +1,43 @@
+name: I tried a lesson on a board
+description: It worked, or it did not. Both help.
+title: "Board result: lesson "
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out personal data, such as your name in a folder path.
+  - type: input
+    id: board
+    attributes:
+      label: Board
+      placeholder: Basys 3
+    validations:
+      required: true
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      placeholder: "05"
+    validations:
+      required: true
+  - type: input
+    id: vivado
+    attributes:
+      label: Vivado version
+      placeholder: "2025.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - It works
+        - It works in part
+        - It does not work
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see?
+      description: What you did, what happened, and any message from Vivado.

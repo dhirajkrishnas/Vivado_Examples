@@ -1,5 +1,9 @@
 // Picks the byte or half that the program asked for, and fills the rest of the
 // register with zeros or with copies of the sign.
+//
+// A word must start at a multiple of 4 and a half at a multiple of 2. Address bits that
+// break this rule are ignored, here and in rv32_store_align. Real processors report an
+// error or do two accesses.
 module rv32_load_align (
     input  logic [31:0] data,
     input  logic [1:0]  offset,

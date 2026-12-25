@@ -15,9 +15,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 def find_compiler():
     for root in ("C:/AMDDesignTools", "C:/Xilinx", "/opt/Xilinx", "/tools/Xilinx"):
-        for path in sorted(pathlib.Path(root).glob("20*/gnu/riscv/*/bin/riscv64-unknown-elf-gcc*"), reverse=True):
-            if path.stem.endswith("elf-gcc"):
-                return str(path)
+        folders = [*pathlib.Path(root).glob("20*/gnu/riscv/*/bin"),                      # Windows
+                   *pathlib.Path(root).glob("20*/gnu/riscv/*/riscv64-unknown-elf/bin")]  # Linux
+        for folder in sorted(folders, reverse=True):
+            for name in ("riscv64-unknown-elf-gcc.exe", "riscv64-unknown-elf-gcc"):
+                if (folder / name).is_file():
+                    return str(folder / name)
     sys.exit("No compiler found. Give its path: python build.py <riscv64-unknown-elf-gcc>")
 
 

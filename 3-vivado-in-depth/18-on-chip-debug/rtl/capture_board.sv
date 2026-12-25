@@ -1,5 +1,6 @@
 // Records what a push button really does. Press btnL: 20 milliseconds of its life
-// arrive on the USB serial port (115200 baud) as a line of 1024 digits.
+// arrive on the USB serial port (115200 baud) as a line of 1024 digits. Holding the
+// button longer does not send more.
 //
 //   digit = 8 x LED  +  4 x (press seen)  +  2 x debounced  +  1 x button
 module capture_board #(
@@ -13,11 +14,15 @@ module capture_board #(
     output logic       RsTx,
     output logic [0:0] led
 );
-    logic rst, button, clean, pressed, press_seen, sample_en;
+    logic rst, button, clean, pressed, press_seen;
     logic arm, full, text_valid, text_ready;
     logic [9:0] read_position;
     logic [3:0] read_data;
     logic [7:0] text;
+
+    // mark_debug keeps the names and makes the signals easy to find for Vivado's ILA.
+    (* mark_debug = "true" *) logic [3:0] probe;
+    (* mark_debug = "true" *) logic       sample_en;
 
     synchronizer u_rst    (.clk, .async_in(btnC), .sync_out(rst));
     synchronizer u_button (.clk, .async_in(btnL), .sync_out(button));
@@ -36,8 +41,6 @@ module capture_board #(
         else if (sample_en) press_seen <= 1'b0;
     end
 
-    // mark_debug keeps the name and makes the signal easy to find for Vivado's ILA.
-    (* mark_debug = "true" *) logic [3:0] probe;
     assign probe = {led[0], press_seen, clean, button};
 
     tick_generator #(.PERIOD(SAMPLE_CYCLES)) u_sample (.clk, .rst, .tick(sample_en));

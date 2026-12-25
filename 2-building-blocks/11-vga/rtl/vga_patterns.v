@@ -26,7 +26,7 @@ module vga_patterns (
 
     always @(*) begin
         case (select)
-            2'd0: rgb = {{4{x[8]}}, {4{x[7]}}, {4{x[6]}}};                 // eight colour bars
+            2'd0: rgb = {{4{x[8]}}, {4{x[7]}}, {4{x[6]}}};                 // eight colours, then the first two again
             2'd1: rgb = (x[5] ^ y[5]) ? 12'hFFF : 12'h024;                 // chessboard
             2'd2: rgb = {x[8:5], y[8:5], ~x[8:5]};                         // colour gradient
             2'd3: rgb = {ring[7:4], 2'b00, ring[7:6], ~ring[7:4]};         // moving rings

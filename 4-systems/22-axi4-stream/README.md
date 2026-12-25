@@ -13,7 +13,8 @@ Both pictures come from the simulation. The testbench draws the scene, sends it 
 
 ## The idea
 
-A stream is one valid/ready handshake with data, plus two marks. `tlast` says "end of the line" and `tuser` says "start of the picture".
+A stream is one valid/ready handshake with data, plus two marks. In general, `tlast` ends a *packet*, and `tuser` is free for anything. For pictures there is a custom, and all of AMD's video blocks follow it: `tlast` marks the
+last pixel of a line, and `tuser` the first pixel of a picture.
 
 To find an edge at one pixel you need its eight neighbours, so also the lines above it. The chip does not store the picture. It keeps **two lines** in small memories, and a 3 × 3 square slides over
 the pixels as they come:
@@ -63,6 +64,6 @@ At 200 million pixels per second, this could take a full HD picture (1920 × 108
 1. Replace the numbers in the square: all ones, divided by nine, makes a blur. (Divide by eight. It is close, and free.)
 2. The result is shifted by one pixel. Correct it, and think about what must happen at the end of a line.
 3. Put two filters in a row, a blur and then the edges, and check that the stalls still work.
-4. Vivado has a ready-made tester for this bus, the **AXI4-Stream Verification IP**, in the *IP Catalog*. Open its example design (right-click → **Open IP Example Design**).
+4. Vivado has a ready-made tester for this bus, the **AXI4-Stream Verification IP**, in the *IP Catalog*. Double-click it, press **OK** and then **Skip**. Now it is in *Sources*, under **IP Sources**. Right-click it there → **Open IP Example Design**.
 
 **Next:** [23 · MicroBlaze V](../23-microblaze-v)

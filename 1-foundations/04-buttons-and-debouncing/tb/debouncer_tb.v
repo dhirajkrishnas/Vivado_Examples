@@ -13,8 +13,7 @@ module debouncer_tb;
     always #5 clk = ~clk;
     always @(negedge clk) if (pressed) pulses = pulses + 1;
 
-    // Flicker for a while and settle at one level, as real contacts do. The odd
-    // delays keep the edges away from the clock edges.
+    // Flicker for a while and settle at one level, as real contacts do.
     task bounce(input settled);
         integer n;
         begin
@@ -38,6 +37,10 @@ module debouncer_tb;
         rst = 0;
         for (i = 0; i < 10; i = i + 1) begin   // glitches of 15 cycles, 15 apart
             button = 1; #150;
+            button = 0; #150;
+        end
+        for (i = 0; i < 3; i = i + 1) begin    // one cycle too short
+            button = 1; #190;
             button = 0; #150;
         end
         check(0, 0, "after short glitches");

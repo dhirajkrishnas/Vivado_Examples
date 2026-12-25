@@ -1,7 +1,8 @@
 `timescale 1ns / 1ps
 // Writes and reads all three memories at random and compares them with a simple
 // model. Addresses stay below 16 for half of the test, so that reading and
-// writing the same word in the same cycle happens often.
+// writing the same word in the same cycle happens often. At the end it checks that
+// a reset clears the registers and leaves the other two alone.
 module rams_tb;
     reg clk = 0, rst = 1, write = 0;
     reg [8:0]  wa = 0, ra = 0;
@@ -43,7 +44,15 @@ module rams_tb;
             check(from_block, block_expected, "block RAM");
             if (write) model[wa] = wd;
         end
-        if (errors == 0) $display("PASS: rams_tb (20000 cycles, %0d same-address clashes)", clashes);
+        write = 0; rst = 1; @(negedge clk); rst = 0;         // one cycle clears all 512 words
+        for (i = 0; i < 512; i = i + 1) begin
+            ra = i[8:0];
+            @(negedge clk);
+            check(from_registers, 16'd0,    "registers");
+            check(from_lut,       model[i], "LUT RAM");
+            check(from_block,     model[i], "block RAM");
+        end
+        if (errors == 0) $display("PASS: rams_tb (20000 cycles, %0d same-address clashes, 1 reset)", clashes);
         else             $display("FAIL: rams_tb (%0d errors)", errors);
         $finish;
     end

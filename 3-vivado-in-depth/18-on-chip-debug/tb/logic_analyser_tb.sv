@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 // The probe is a counter, so every sample shows when it was taken. The trigger
-// comes at different moments, some of them between two samples.
+// comes at different moments, some of them between two samples. In every fourth run it is
+// still 1 from before when the analyser is armed. That must not start a recording.
 module logic_analyser_tb;
     localparam int DEPTH = 64, PRE = 16;
 
@@ -24,8 +25,17 @@ module logic_analyser_tb;
         repeat (3) @(negedge clk);
         rst = 0;
         for (int n = 0; n < 40; n++) begin
+            trigger = (n % 4 == 3);
             @(negedge clk) arm = 1;
             @(negedge clk) arm = 0;
+            if (trigger) begin
+                repeat (4 * 2 * DEPTH) @(negedge clk);       // time for two whole recordings
+                if (full) begin
+                    if (errors < 5) $display("  run %0d: an old trigger started a recording", n);
+                    errors++;
+                end
+                trigger = 0;
+            end
             repeat (100 + 7 * n) @(posedge clk);     // long enough for the history
             #1 trigger = 1;
             @(posedge clk);

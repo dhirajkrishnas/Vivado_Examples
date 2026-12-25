@@ -8,6 +8,14 @@ proc used {report name} {
     return 0
 }
 
+# The worst pulse width slack in a timing summary: is every clock slow enough for the
+# registers, memories and DSP blocks it drives? No other report command gives it as a number.
+proc pulse_slack {report} {
+    if {[regexp {WPWS\(ns\)[^\n]*\n[- ]+\n([^\n]*)} $report -> numbers]
+        && [string is double -strict [lindex $numbers 8]]} { return [lindex $numbers 8] }
+    return n/a
+}
+
 # Size and speed of the open design, as a dict.
 proc measure_design {} {
     set util [report_utilization -return_string]
@@ -18,6 +26,7 @@ proc measure_design {} {
         set slack [expr {[llength $path] ? [get_property SLACK $path] : ""}]
         dict set r $name [expr {$slack eq "" ? "n/a" : [format %.3f $slack]}]
     }
+    dict set r wpws [pulse_slack [report_timing_summary -quiet -no_detailed_paths -return_string]]
     # The clock could shrink by the slack before the slowest path breaks. That is only true if
     # this path has exactly one cycle of one clock.
     set path [get_timing_paths -quiet -delay_type max -max_paths 1]
@@ -41,7 +50,7 @@ proc check_design {allowed r} {
         && ![llength [get_cells -quiet -hierarchical -filter {REF_NAME =~ *BUF*}]]} {
         lappend problems "EMPTY: synthesis removed the whole design"
     }
-    foreach {name label} {wns setup whs hold} {
+    foreach {name label} {wns setup whs hold wpws "pulse width"} {
         set v [dict get $r $name]
         if {$v ne "n/a" && $v < 0} { lappend problems "TIMING: $label slack is $v ns" }
     }

@@ -32,7 +32,7 @@ module press_counter_tb;
         press_down;
         $display("  5 presses up, 2 down: clean count %0d, undebounced count %0d", led[7:0], led[15:8]);
         if (led[7:0]  !== 8'd3) errors = errors + 1;
-        if (led[15:8] <=  8'd5) errors = errors + 1;    // the raw count must have gone wrong
+        if ((led[15:8] > 8'd5) !== 1'b1) errors = errors + 1;   // the raw count must have gone wrong
         if (errors == 0) $display("PASS: press_counter_tb");
         else             $display("FAIL: press_counter_tb");
         $finish;

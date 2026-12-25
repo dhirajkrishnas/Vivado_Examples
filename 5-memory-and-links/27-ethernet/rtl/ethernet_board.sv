@@ -9,6 +9,7 @@ module ethernet_board #(
     output logic       eth_ref_clk, eth_rstn,
     input  logic       eth_rx_clk, eth_rx_dv, eth_rxerr,
     input  logic [3:0] eth_rxd,
+    input  logic       eth_col,               // only here for its pull-up, see below
     input  logic       eth_tx_clk,
     output logic       eth_tx_en,
     output logic [3:0] eth_txd
@@ -33,6 +34,13 @@ module ethernet_board #(
         end else if (count != $bits(count)'(RESET_CYCLES - 1)) count <= count + 1'b1;
         else eth_rstn <= 1'b1;
     end
+
+    // While eth_rstn is 0, the Ethernet chip reads its pin COL as the lowest bit of its own
+    // address. With address 0 it switches the bus to us off. Inside the chip a weak resistor
+    // pulls COL to 1, but Vivado gives every unused pin a weak pull-down, and nobody
+    // promises which one wins. So COL is a used pin with a pull-up (see the constraints).
+    // Nothing reads it, and DONT_TOUCH keeps Vivado from removing it for that reason.
+    (* DONT_TOUCH = "TRUE" *) IBUF u_col (.I(eth_col), .O());
 
     logic answered_ping;
     ethernet_core u_core (

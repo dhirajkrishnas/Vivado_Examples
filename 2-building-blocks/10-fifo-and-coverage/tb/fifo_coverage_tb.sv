@@ -22,7 +22,7 @@ module fifo_coverage_tb;
         }
         write: coverpoint in_valid;
         read:  coverpoint out_ready;
-        // Every fill level, with every mix of reading and writing: 5 x 2 x 2.
+        // Every kind of fill level, with every mix of reading and writing: 5 x 2 x 2.
         every_situation: cross level, write, read;
     endgroup
 
@@ -42,8 +42,9 @@ module fifo_coverage_tb;
             cycles++;
         end
         $display("  functional coverage %0.1f%% after %0d cycles", cover_it.get_inst_coverage(), cycles);
-        if (cover_it.get_inst_coverage() == 100.0) $display("PASS: fifo_coverage_tb");
-        else                                       $display("FAIL: fifo_coverage_tb");
+        // "bind" has put the checker inside the FIFO, under the name u_checker.
+        if (cover_it.get_inst_coverage() == 100.0 && dut.u_checker.failures == 0) $display("PASS: fifo_coverage_tb");
+        else $display("FAIL: fifo_coverage_tb (%0d broken rules)", dut.u_checker.failures);
         $finish;
     end
 endmodule

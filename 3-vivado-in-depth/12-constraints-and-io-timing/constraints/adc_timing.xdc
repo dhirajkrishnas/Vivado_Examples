@@ -13,13 +13,18 @@ set_input_delay -clock adc_sclk -clock_fall -max 14.0 [get_ports adc_miso]
 set_input_delay -clock adc_sclk -clock_fall -min  5.0 [get_ports adc_miso]
 
 ## By default Vivado assumes the data is caught by the very next clk edge, 10 ns after
-## sclk falls. The reader looks at the fourth edge instead, 40 ns after. The second
-## line keeps the hold check where it belongs: the old bit, at the edge where sclk falls.
+## sclk falls. The reader looks at the fourth edge instead, 40 ns after. That moves the
+## hold check along too, so the second line moves it back three clk edges: the old bit
+## must last until the edge where sclk falls. Without -end, Vivado would count in periods
+## of adc_sclk, the slow clock, and the hold check would be so easy that it checks nothing.
 set_multicycle_path -setup 4 -from [get_clocks adc_sclk] -to [get_clocks clk]
-set_multicycle_path -hold  3 -from [get_clocks adc_sclk] -to [get_clocks clk]
+set_multicycle_path -hold  3 -end -from [get_clocks adc_sclk] -to [get_clocks clk]
 
 ## cs_n changes only together with a rising edge of sclk: 20 ns before the next
 ## falling edge, and 20 ns after the last one.
+## Here the launching clock, clk, is the fast one, so both lines count in its periods
+## (-start). Hold 1 would check at the falling edge itself. The two extra cycles say that
+## cs_n stays still for another 20 ns.
 set_output_delay -clock adc_sclk -clock_fall -max 10.0 [get_ports adc_cs_n]
 set_output_delay -clock adc_sclk -clock_fall -min -5.0 [get_ports adc_cs_n]
 set_multicycle_path -setup 2 -start -from [get_clocks clk] -to [get_clocks adc_sclk]

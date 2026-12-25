@@ -39,6 +39,36 @@ module axi_panel_tb;
         @(negedge aclk) s_axi_wvalid = 0; s_axi_wdata = $urandom;
     endtask
 
+    task automatic send_read(input logic [5:0] addr);
+        repeat ($urandom_range(4)) @(negedge aclk);
+        s_axi_araddr = addr; s_axi_arvalid = 1;
+        do @(posedge aclk); while (!s_axi_arready);
+        @(negedge aclk) s_axi_arvalid = 0; s_axi_araddr = 6'($urandom);
+    endtask
+
+    // --- the rules, checked in every clock cycle ---
+    // An answer waits, unchanged, until it is taken. It says "okay" (00). And a write is
+    // answered only after its address and its data have both arrived.
+    int          aw = 0, w = 0, b = 0, ar = 0, r = 0;           // how many moved on each channel
+    logic        b_waiting = 0, r_waiting = 0;
+    logic [31:0] r_held;
+    always @(posedge aclk) if (aresetn) begin
+        if (b_waiting && s_axi_bvalid !== 1'b1)                         fail("bvalid went away before bready came");
+        if (r_waiting && (s_axi_rvalid !== 1'b1 || s_axi_rdata !== r_held)) fail("the answer to a read did not wait for rready");
+        if (s_axi_bvalid && s_axi_bresp !== 2'b00)                      fail("bresp is not okay");
+        if (s_axi_rvalid && s_axi_rresp !== 2'b00)                      fail("rresp is not okay");
+        if (s_axi_bvalid && (b >= aw || b >= w))                        fail("a write was answered before it was complete");
+        if (s_axi_rvalid && r >= ar)                                    fail("an answer to a read that nobody asked for");
+        b_waiting = s_axi_bvalid && !s_axi_bready;
+        r_waiting = s_axi_rvalid && !s_axi_rready;
+        r_held    = s_axi_rdata;
+        if (s_axi_awvalid && s_axi_awready) aw++;
+        if (s_axi_wvalid  && s_axi_wready)  w++;
+        if (s_axi_bvalid  && s_axi_bready)  b++;
+        if (s_axi_arvalid && s_axi_arready) ar++;
+        if (s_axi_rvalid  && s_axi_rready)  r++;
+    end
+
     task automatic write(input logic [5:0] addr, input logic [31:0] data, input logic [3:0] strb = 4'hF);
         int waited = 0;
         @(negedge aclk);
@@ -69,6 +99,57 @@ module axi_panel_tb;
         logic [31:0] value;
         read(addr, value);
         if (value !== want) fail($sformatf("register %h is %h, expected %h", addr, value, want));
+    endtask
+
+    // --- a busy processor: new requests go out before the old ones are answered ---
+    // Half of the time "ready" stays 0 until the answer is there. A peripheral that waits for
+    // "ready" before it raises "valid" would then wait for ever.
+    task automatic take_writes(input int n);
+        repeat (n) begin
+            int waited = 0;
+            if ($urandom_range(1)) while (!s_axi_bvalid && waited < 50) begin @(negedge aclk); waited++; end
+            repeat ($urandom_range(6)) @(negedge aclk);
+            s_axi_bready = 1;
+            do begin @(posedge aclk); waited++; end while (!s_axi_bvalid && waited < 50);
+            if (waited >= 50) fail("an answer to a write is missing");
+            @(negedge aclk) s_axi_bready = 0;
+        end
+    endtask
+    task automatic take_reads(input int n);
+        for (int i = 0; i < n; i++) begin
+            int          waited = 0;
+            logic        was_ready;
+            logic [31:0] want;
+            want = (i % 2) ? {16'd0, switches} : 32'h50414E4C;
+            if ($urandom_range(1)) while (!s_axi_rvalid && waited < 50) begin @(negedge aclk); waited++; end
+            repeat ($urandom_range(6)) @(negedge aclk);
+            was_ready = s_axi_arready;
+            s_axi_rready = 1;
+            #1 if (s_axi_arready !== was_ready) fail("there is a path from rready straight to arready");
+            do begin @(posedge aclk); waited++; end while (!s_axi_rvalid && waited < 50);
+            if (waited >= 50)                  fail("an answer to a read is missing");
+            else if (s_axi_rdata !== want)     fail($sformatf("read %0d gave %h, expected %h", i, s_axi_rdata, want));
+            @(negedge aclk) s_axi_rready = 0;
+        end
+    endtask
+
+    task automatic busy(input int n);
+        logic [31:0] last [2];                                  // the last value for LEDS and for BRIGHTNESS
+        @(negedge aclk);
+        fork
+            for (int i = 0; i < n; i++) send_address((i % 2) ? 6'h08 : 6'h04);
+            for (int i = 0; i < n; i++) begin
+                logic [31:0] data;
+                data = $urandom;
+                last[i % 2] = data;
+                send_data(data, 4'hF);
+            end
+            take_writes(n);
+            for (int i = 0; i < n; i++) send_read((i % 2) ? 6'h0C : 6'h00);
+            take_reads(n);
+        join
+        expect_read(6'h04, {16'd0, last[0][15:0]});
+        expect_read(6'h08, {24'd0, last[1][7:0]});
     endtask
 
     initial begin
@@ -106,6 +187,8 @@ module axi_panel_tb;
         end
         expect_read(6'h10, 32'd3);
         expect_read(6'h10, 32'd0);
+
+        if (errors == 0) repeat (20) busy(10);                  // only makes sense if single requests work
 
         if (errors == 0) $display("PASS: axi_panel_tb");
         else             $display("FAIL: axi_panel_tb (%0d errors)", errors);

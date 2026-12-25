@@ -138,6 +138,7 @@ proc build_one {L top mode} {
     set folder [file join $BUILD [dict get $L id] $top]
     file mkdir $folder
     cd $folder
+    file delete result.txt              ;# a build that stops must not leave the old result behind
     say ""
     say "[dict get $L id] $top"
     set errors_before [count_messages {CRITICAL WARNING}]
@@ -173,18 +174,21 @@ proc build_one {L top mode} {
     say [format "  setup slack %s ns   hold slack %s ns   limit about %s MHz" [dict get $r wns] [dict get $r whs] [dict get $r fmax]]
     foreach p $problems { say "  PROBLEM  $p" }
 
+    set expected_to_fail [expr {$top in [dict get $L demo_fail]}]
+    set ok [expr {[llength $problems] == 0}]
+    if {$ok && !$expected_to_fail} {
+        if {$mode eq "board" && [dict get $L system] eq ""} { write_bitstream -force $top.bit }
+        if {[llength [get_debug_cores -quiet]]} { write_debug_probes -force $top.ltx }
+    }
+
     set f [open result.txt w]
     dict for {k v} $r { puts $f "$k=$v" }
     close $f
 
-    set expected_to_fail [expr {$top in [dict get $L demo_fail]}]
-    set ok [expr {[llength $problems] == 0}]
     if {$expected_to_fail} {
         say [expr {$ok ? "  UNEXPECTED: this design is meant to fail the checks" : "  FAILED THE CHECKS, as this lesson intends"}]
         set ok [expr {!$ok}]
     } elseif {$ok} {
-        if {$mode eq "board" && [dict get $L system] eq ""} { write_bitstream -force $top.bit }
-        if {[llength [get_debug_cores -quiet]]} { write_debug_probes -force $top.ltx }
         say "  ALL CHECKS PASSED"
     } else {
         say "  CHECKS FAILED"

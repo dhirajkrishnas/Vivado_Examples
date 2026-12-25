@@ -2,8 +2,9 @@
 // A self-checking random test. A SystemVerilog queue plays the perfect FIFO;
 // the design must agree with it in every cycle.
 //
-// Pure 50/50 randomness would keep the FIFO half full and never test the edges,
-// so the test runs in phases: mostly writing, mostly reading, both, and so on.
+// Pure 50/50 randomness does not stay full or empty for long, and with a deep FIFO
+// it hardly ever gets there. So the test runs in phases: mostly writing, mostly
+// reading, both, and so on.
 module fifo_tb;
     localparam int DEPTH = 8;
     logic clk = 0, rst = 1;
@@ -19,7 +20,7 @@ module fifo_tb;
     int write_chance, read_chance;
 
     task automatic check(logic ok, string what);
-        if (!ok) begin
+        if (ok !== 1'b1) begin                 // not "!ok": an unknown (x) must count as wrong
             if (errors < 5) $display("  %0t: %s (model holds %0d words)", $time, what, model.size());
             errors++;
         end

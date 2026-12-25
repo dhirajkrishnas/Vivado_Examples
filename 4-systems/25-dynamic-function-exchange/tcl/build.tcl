@@ -11,6 +11,11 @@ set out    [expr {[info exists env(DFX_OUT)] ? $env(DFX_OUT) : "$here/output"}]
 set part   xc7a35tcpg236-1
 file mkdir $out
 
+# read_verilog and remove_files below would change a project that is open.
+if {[llength [get_projects -quiet]]} {
+    error "A project is still open. Type close_project, then source this script again."
+}
+
 # 1. Synthesise every effect by itself. "out_of_context" means: no pins.
 foreach effect {wave count} {
     read_verilog $lesson/rtl/effect_$effect.v

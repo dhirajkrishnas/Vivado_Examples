@@ -5,3 +5,4 @@ set top         ethernet_board
 set constraints {constraints/arty_a7.xdc}
 set tests       {ethernet_core_tb}
 set bug         {bug/ping_answerer.sv}
+set primitives  1

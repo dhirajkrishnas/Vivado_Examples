@@ -18,6 +18,25 @@ flowchart LR
     V --> T[Simulation<br/>does it work?]
 ```
 
+## What is inside the chip
+
+An FPGA is mostly four things, repeated thousands of times:
+
+- A **LUT** (look-up table) is a tiny memory with six inputs and one output. It holds the answer for
+  each of the 64 input combinations, so one LUT can be *any* logic with up to six inputs.
+- A **flip-flop** remembers one bit, and changes only when a clock ticks. This course also calls it a
+  **register**, above all when several work together to hold a number.
+- **Routing** is wires with switches between them. It takes signals from one part to the next.
+- **Pins** connect the chip to the board. Each has a small buffer to drive the signal in or out.
+
+Loading the bitstream fills the LUTs and sets the switches. That is all "programming" an FPGA means.
+
+The chip on the Basys 3 has about 20,000 LUTs and twice as many flip-flops, and also ready-made
+blocks for memory and for multiplying. Every lesson shows a table of how many it uses.
+
+New word? Look in the [glossary](../../docs/glossary.md). New symbol in the code? Look in
+[Verilog on one page](../../docs/verilog.md).
+
 ## The design
 
 [`rtl/switches_to_leds.v`](rtl/switches_to_leds.v)
@@ -54,8 +73,9 @@ The Tcl Console at the bottom prints:
 PASS: switches_to_leds_tb (16 patterns)
 ```
 
-Above it are the waveforms. Click **Zoom Fit** and you will see one switch after another turn
-on, with its LED following at once.
+Above it are the waveforms. If you see the code of the testbench there, click the other tab: Vivado
+likes to show the line where the simulation stopped. Click **Zoom Fit** and you will see one switch
+after another turn on, with its LED following at once.
 
 The [testbench](tb/switches_to_leds_tb.v) is also Verilog, but it is never put in the chip. It
 drives the switches, looks at the LEDs, and reports what it finds. Read it now: every
@@ -113,7 +133,9 @@ through a full build, but not on a real board.*
 
 1. Make the LEDs show the opposite of the switches. Which part of the testbench must change?
 2. Reverse the order, so the leftmost switch controls the rightmost LED.
-3. Light `led[0]` only when *all* switches are on. Try `assign led[0] = &sw;` and look at the
-   schematic again. How many LUTs does it need, and why?
+3. Light `led[0]` only when *all* switches are on. Change the line to
+   `assign led = {sw[15:1], &sw};`, where `&sw` means "every bit of `sw` is 1". The test must change
+   too. Look at the schematic again: how many LUTs does it need, and why? (Do not *add* a second
+   `assign` for `led[0]`. Then two circuits would drive the same wire.)
 
 **Next:** [01 · Adders](../01-adders)

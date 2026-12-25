@@ -2,7 +2,8 @@
 #
 #   vivado -mode batch -source package_ip.tcl
 #
-# The result is in output/ip. Lesson 23 uses it in a block design.
+# The result is in output/ip. Add that folder under Settings > IP > Repository to use it
+# in another project. (Lesson 23 takes the module without packaging it.)
 set here   [file dirname [file normalize [info script]]]
 set lesson [file dirname $here]
 set common [file normalize $lesson/../../common/rtl]

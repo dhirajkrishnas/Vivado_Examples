@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 // Sends three pictures through the filter and compares every pixel with a model.
-// The sender pauses at random, and the receiver refuses at random. Both pictures
-// are also saved as files (camera.ppm and edges.ppm) so that you can look at them.
+// From the second picture on, the receiver refuses at random. In the third, the sender
+// pauses at random as well. The picture and its edges are also saved as files (camera.ppm and edges.ppm) so that you can look at them.
 module stream_edges_tb;
     localparam int W = 128, H = 96, PICTURES = 3;
 
@@ -39,7 +39,7 @@ module stream_edges_tb;
         return (gx + gy > 255) ? 8'd255 : 8'(gx + gy);
     endfunction
 
-    // The receiver is busy half of the time in the second picture.
+    // The receiver is busy half of the time, from the second picture on.
     always @(negedge aclk) m_axis_tready = (received < W*H) ? 1'b1 : ($urandom_range(1) == 1);
 
     logic [9:0] held;
@@ -57,7 +57,8 @@ module stream_edges_tb;
         if (m_axis_tvalid && m_axis_tready) begin
             automatic int n = received % (W*H);
             if ({m_axis_tuser, m_axis_tlast, m_axis_tdata} !== {n == 0, n % W == W-1, model(n % W, n / W)}) begin
-                if (errors < 5) $display("  picture %0d, pixel (%0d,%0d) is %0d, expected %0d", received / (W*H), n % W, n / W, m_axis_tdata, model(n % W, n / W));
+                if (errors < 5) $display("  picture %0d, pixel (%0d,%0d) is %0d (tuser %b, tlast %b), expected %0d (%b, %b)", received / (W*H), n % W, n / W,
+                                         m_axis_tdata, m_axis_tuser, m_axis_tlast, model(n % W, n / W), n == 0, n % W == W-1);
                 errors++;
             end
             edges[n] = m_axis_tdata;

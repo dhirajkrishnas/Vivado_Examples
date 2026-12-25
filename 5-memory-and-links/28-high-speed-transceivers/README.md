@@ -72,18 +72,22 @@ to try on every new board: if it fails, the cable is not to blame.
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `transceiver_board` | 585 | 1007 | 0 | 0 | +4.39 ns | 277 MHz | passed |
+| `transceiver_board` | 584 | 1008 | 0 | 0 | +4.62 ns | 296 MHz | passed |
 | `slow_link` | 66 | 62 | 0 | 0 | +1.47 ns | 283 MHz | passed |
 <!-- results:end -->
 
-**On a board:** `led[0]` shows that the link is up, `led[1]` blinks while data flows, `led[2]` lights up after the first error.
+**On a board** (nobody has tried this yet): the card gets its power and the 100 MHz clock of the transceiver from the M.2 slot of a computer. A computer may switch that clock off when nobody asks for it, so the design asks with the pin `clkreq_n`.
+Load the bitstream over JTAG while the computer is running. Save your work first: the computer may stop when a card changes while it is running.
+
+`led[0]` shows that the link is up. `led[1]` blinks while data flows. `led[2]` lights up after the first error and stays on until the reset.
 
 To judge a real cable, use the IP block **IBERT**. It shows an *eye diagram* in the Hardware Manager: how far may the sampling moment move, in time and in voltage, before errors appear? The wider the eye, the safer the link.
 
 ## Try it yourself
 
 1. In `slow_link`, count how many commas are sent when `in_valid` is always 1. What happens to a receiver that is switched on late?
-2. Send 200 million bits per second through two Pmod pins of a Basys 3 with `slow_link`. Sender and receiver share a clock there, so it works.
+2. Send bits through a wire between two Pmod pins of a Basys 3 with `slow_link`. Start with 100 million per second, the clock of the board. Sender and receiver share that clock, so its *speed* is right. But the way out and back in takes
+   several nanoseconds, so a bit may change just when the receiver looks. If you see errors, receive with a second clock from an MMCM (lesson 13) and shift its phase until they stop. Then try 200 million.
 3. Look up the 64b/66b code. It costs only 3 % in place of 20 %. What does it give up?
 
 **Next:** [29 · PCI Express](../29-pci-express)

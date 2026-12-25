@@ -27,7 +27,8 @@ So the heart of the design is two counters, `x` and `y`. Everything else follows
 
 - [`vga_timing.v`](../../common/rtl/vga_timing.v) counts, and makes the sync pulses. A pixel lasts four clock
   cycles, so it uses a clock enable and there is still only one clock.
-- [`vga_patterns.v`](rtl/vga_patterns.v) turns a position into a colour. The colour bars are just three bits of `x`. The rings compare
+- [`vga_patterns.v`](rtl/vga_patterns.v) turns a position into a colour. The colour bars are just three bits of `x`: eight colours, 64 pixels
+  each, and the first two again because the screen is 640 wide. The rings compare
   `x² + y²`, the squared distance from the centre.
 - [`vga_board.v`](rtl/vga_board.v) sends colour and sync through registers *together*, so that they arrive together.
 
@@ -38,7 +39,7 @@ So the heart of the design is two counters, `x` and `y`. Everything else follows
 ## Simulate
 
 Open [`vivado/11-vga.xpr`](vivado). [`vga_timing_tb`](tb/vga_timing_tb.v) measures the pulses in
-nanoseconds. [`vga_board_tb`](tb/vga_board_tb.v) is a pretend monitor: it finds the picture from the
+nanoseconds. Then set `vga_board_tb` as top. [`vga_board_tb`](tb/vga_board_tb.v) is a pretend monitor: it finds the picture from the
 sync pulses alone and saves it as `frame0.ppm` to `frame3.ppm` in
 `vivado/11-vga.sim/sim_1/behav/xsim/`. GIMP and many image viewers open these files. This test covers
 several full pictures, so give it a minute or two.
@@ -69,6 +70,10 @@ split the calculation into steps, and the picture is exactly the same. [Lesson 1
 
 1. Draw a filled circle that follows the switches.
 2. Make a square bounce off the edges of the screen.
-3. Show the text of lesson 08 on the screen, with a font of 8 x 8 pixels per letter.
+3. Show the text of lesson 08 on the screen, with a font of 8 x 8 pixels per letter. The `font.mem` of lesson 08 cannot help, because it
+   holds seven-segment patterns. Make a new one with eight lines of 8 bits per letter, for only the letters you need. Then `x` and `y` find the
+   dot: `x[9:3]` says which letter, `y[2:0]` which line of it, and `x[2:0]` which bit.
+
+For 1 and 2 you may want more switches or buttons. Their pins are in the [full pin list](../../common/constraints/basys3_all_pins.xdc).
 
 **Next:** [12 · Constraints and I/O timing](../../3-vivado-in-depth/12-constraints-and-io-timing)

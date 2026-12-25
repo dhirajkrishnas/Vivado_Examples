@@ -22,7 +22,8 @@ There are only a few rules, but each has caught many people:
 1. Something moves when `valid` and `ready` are both 1, and only then.
 2. After raising `valid`, keep it up, and keep the data the same, until `ready` comes.
 3. Do not wait for `ready` before you raise `valid`. The other side may be waiting for you.
-4. The address and the data of a write may arrive in **either order**.
+4. The address and the data of a write may arrive in **either order**, or together. The answer comes after both.
+5. No output may depend on an input in the same clock cycle: there is a register in between. Otherwise two blocks could form a loop, or one very long path.
 
 ![A write and a read](images/write.svg)
 
@@ -37,15 +38,15 @@ The list of registers at the top of `axi_panel.v` is called a **register map**. 
 
 ## Simulate
 
-Open [`vivado/21-axi4-lite-peripheral.xpr`](vivado). The testbench plays the processor, and it plays it as awkwardly as the rules allow: random pauses, address first,
-data first, answers collected late.
+Open [`vivado/21-axi4-lite-peripheral.xpr`](vivado). The testbench plays an awkward processor: random pauses, address first,
+data first, answers collected late, new requests before the old ones are answered. Meanwhile it checks the rules in every clock cycle.
 
-**Find the bug:** make `sim_bug` active. One write is never answered, and afterwards nothing works any more. What was special about that write?
+**Find the bug:** make `sim_bug` active. One write is never answered. Much later, the brightness does not change either, though that write *was* answered. What was special about the first one?
 
 <details><summary>Answer</summary>
 
-The data came before the address, and the buggy version drops it. Then it waits for data that will never come again. Many processors always send
-the address first, so this can go unnoticed for years, until somebody connects a different one.
+The data came before the address, and the buggy version drops it. (It also drops data that comes in the same cycle.) The address stays behind and waits, so from then on each write goes to the address of the
+write *before* it. As long as all of them go to `LEDS`, nobody notices. Then the brightness lands in `LEDS`. A processor that always sends the address first never finds this bug, until somebody connects a different one.
 </details>
 
 ## Build
@@ -53,7 +54,7 @@ the address first, so this can go unnoticed for years, until somebody connects a
 <!-- results:start -->
 | Design | LUTs | Flip-flops | Block RAM | DSP | Setup slack | Speed limit | Checks |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `axi_panel` | 83 | 163 | 0 | 0 | +5.18 ns | 207 MHz | passed |
+| `axi_panel` | 64 | 163 | 0 | 0 | +5.71 ns | 233 MHz | passed |
 <!-- results:end -->
 
 ## Pack it as IP
@@ -61,7 +62,14 @@ the address first, so this can go unnoticed for years, until somebody connects a
 With a mouse: **Tools** → **Create and Package New IP** → *Package your current project*. Vivado recognises the AXI port by the names of its signals.
 Look through the tabs and finish with **Package IP**.
 
-As a script: [`tcl/package_ip.tcl`](tcl/package_ip.tcl) does the same. [Lesson 23](../23-microblaze-v) connects the result to a processor.
+As a script: [`tcl/package_ip.tcl`](tcl/package_ip.tcl) does the same and puts the result into `tcl/output/ip`.
+
+To use the block in another project:
+
+1. **Settings** → **IP** → **Repository** → **+**, and choose the folder with the packaged IP. **OK**.
+2. In a block design, press **+** and search for *LEDs, switches* (or for the name you gave it). It is now in the list, next to AMD's own blocks.
+
+Inside a single project there is a shortcut. [Lesson 23](../23-microblaze-v) puts the Verilog module straight into the drawing, without packaging.
 
 ## Try it yourself
 
